@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import type { LegalDoc } from '../i18n/legal';
+
+interface Props {
+  doc: LegalDoc;
+  home: string;
+  backLabel: string;
+}
+
+const { doc, home, backLabel } = Astro.props;
+---
+
+<article class="container-page max-w-3xl py-16 sm:py-20">
+  <a
+    href={home}
+    class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg"
+  >
+    <Icon name="arrow-right" size={15} class="rotate-180" />
+    {backLabel}
+  </a>
+
+  <h1 class="mt-8 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+    {doc.title}
+  </h1>
+  <p class="mt-3 font-mono text-xs text-muted">{doc.updated}</p>
+  <p class="mt-6 text-base leading-relaxed text-muted">{doc.intro}</p>
+
+  <div class="legal-prose">
+    {doc.sections.map((section) => (
+      <section>
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {section.items && (
+          <ul>
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</article>

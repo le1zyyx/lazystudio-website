@@ -1,0 +1,45 @@
+---
+import { getAlternatePaths, languages, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  label: string;
+}
+
+const { lang, path, label } = Astro.props;
+const alternate = getAlternatePaths(path);
+---
+
+<div
+  class="flex items-center rounded-lg border border-border bg-surface p-0.5"
+  role="group"
+  aria-label={label}
+>
+  <a
+    href={alternate.uk}
+    hreflang="uk"
+    lang="uk"
+    title={languages.uk}
+    aria-current={lang === 'uk' ? 'page' : undefined}
+    class:list={[
+      'rounded-md px-2 py-1 text-[11px] font-semibold tracking-wide transition-colors',
+      lang === 'uk' ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg',
+    ]}
+  >
+    UA
+  </a>
+  <a
+    href={alternate.en}
+    hreflang="en"
+    lang="en"
+    title={languages.en}
+    aria-current={lang === 'en' ? 'page' : undefined}
+    class:list={[
+      'rounded-md px-2 py-1 text-[11px] font-semibold tracking-wide transition-colors',
+      lang === 'en' ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg',
+    ]}
+  >
+    EN
+  </a>
+</div>

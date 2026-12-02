@@ -1,0 +1,19 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getHomePath, getLangFromPath, ui } from '../../i18n';
+import { legal } from '../../i18n/legal';
+
+const lang = getLangFromPath(Astro.url.pathname);
+const t = ui[lang];
+const doc = legal[lang].terms;
+---
+
+<BaseLayout
+  lang={lang}
+  path="/en/terms"
+  title={t.meta.terms.title}
+  description={t.meta.terms.description}
+>
+  <LegalPage doc={doc} home={getHomePath(lang)} backLabel={t.footer.backHome} />
+</BaseLayout>

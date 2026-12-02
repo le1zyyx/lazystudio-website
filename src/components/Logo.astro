@@ -1,0 +1,36 @@
+---
+import { getHomePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const home = getHomePath(lang);
+---
+
+<a
+  href={home}
+  class="group inline-flex items-center gap-2.5 rounded-lg"
+  aria-label={`LazyStudio — ${lang === 'uk' ? 'головна' : 'home'}`}
+>
+  <svg
+    viewBox="0 0 32 32"
+    class="h-8 w-8 transition-transform duration-200 group-hover:scale-[1.03]"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect x="1" y="1" width="30" height="30" rx="9" class="fill-surface stroke-border" stroke-width="1" />
+    <path
+      d="M10 9.5v13h12.5"
+      class="stroke-accent"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="22.5" cy="9.5" r="2.25" class="fill-accent" />
+  </svg>
+  <span class="text-[15px] font-semibold tracking-tight text-fg">
+    Lazy<span class="text-accent-strong">Studio</span>
+  </span>
+</a>

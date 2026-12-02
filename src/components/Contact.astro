@@ -1,0 +1,419 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { SITE } from '../consts';
+import { getLocalizedPath, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const privacyPath = getLocalizedPath('/privacy', lang);
+---
+
+<section id="contact" class="scroll-mt-24 border-b border-border py-20 sm:py-24">
+  <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div class="lg:sticky lg:top-24 lg:self-start">
+      <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
+
+      <div class="mt-8 space-y-4">
+        <a
+          href={`mailto:${SITE.email}`}
+          class="flex items-center gap-3 text-sm text-muted transition-colors hover:text-fg"
+        >
+          <span class="icon-box h-9 w-9">
+            <Icon name="mail" size={16} />
+          </span>
+          {SITE.email}
+        </a>
+
+        <div class="flex items-center gap-3 text-sm text-muted">
+          <span class="icon-box h-9 w-9">
+            <Icon name="clock" size={16} />
+          </span>
+          {t.response}
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-xl border border-border bg-surface p-4 text-xs leading-relaxed text-muted">
+        <p class="inline-flex items-center gap-2 font-medium text-fg">
+          <Icon name="pin" size={14} class="text-accent" />
+          {ui[lang].footer.location}
+        </p>
+        <p class="mt-1.5">{ui[lang].hero.global}</p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-border bg-surface p-5 shadow-xl shadow-black/10 sm:p-7">
+      <form
+        data-lead-form
+        novalidate
+        data-submit-label={t.submit}
+        data-submitting={t.submitting}
+        data-success-title={t.successTitle}
+        data-success-text={t.successText}
+        data-error-summary={t.errorSummary}
+      >
+        <div
+          data-form-error
+          role="alert"
+          tabindex="-1"
+          hidden
+          class="mb-5 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger"
+        ></div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="name" class="field-label">{t.name}</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              required
+              placeholder={t.namePlaceholder}
+              class="field-input"
+              aria-describedby="name-error"
+              data-msg-required={t.validation.nameRequired}
+              data-msg-invalid={t.validation.nameInvalid}
+            />
+            <p id="name-error" data-error-for="name" class="field-error" hidden></p>
+          </div>
+
+          <div>
+            <label for="contact-value" class="field-label">{t.contact}</label>
+            <input
+              id="contact-value"
+              name="contact"
+              type="text"
+              autocomplete="email"
+              maxlength="254"
+              required
+              placeholder={t.contactPlaceholder}
+              class="field-input"
+              aria-describedby="contact-error"
+              data-msg-required={t.validation.contactRequired}
+              data-msg-invalid={t.validation.contactInvalid}
+            />
+            <p id="contact-error" data-error-for="contact" class="field-error" hidden></p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="service" class="field-label">{t.service}</label>
+            <div class="relative">
+              <select
+                id="service"
+                name="service"
+                required
+                class="field-input appearance-none pr-10"
+                aria-describedby="service-error"
+                data-msg-required={t.validation.serviceRequired}
+              >
+                <option value="" disabled selected>{t.servicePlaceholder}</option>
+                {ui[lang].services.blocks.map((block) => (
+                  <option value={block.id}>{block.title}</option>
+                ))}
+              </select>
+              <Icon
+                name="chevron-down"
+                size={16}
+                class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
+              />
+            </div>
+            <p id="service-error" data-error-for="service" class="field-error" hidden></p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <div class="flex items-baseline justify-between gap-3">
+              <label for="message" class="field-label">{t.message}</label>
+              <span
+                data-message-counter
+                class="font-mono text-[10px] text-muted"
+                aria-hidden="true"
+              >
+                0 / 2000
+              </span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="2000"
+              required
+              placeholder={t.messagePlaceholder}
+              class="field-input resize-y"
+              aria-describedby="message-error"
+              data-msg-required={t.validation.messageRequired}
+              data-msg-invalid={t.validation.messageInvalid}
+            ></textarea>
+            <p id="message-error" data-error-for="message" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="website_url">Website</label>
+          <input
+            id="website_url"
+            name="website_url"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-xs text-xs leading-relaxed text-muted">
+            {t.privacyNote}<a
+              href={privacyPath}
+              class="text-accent-strong underline decoration-accent/40 underline-offset-2 transition-colors hover:decoration-accent-strong"
+            >{t.privacyLink}</a>.
+          </p>
+
+          <button type="submit" data-submit class="btn btn-primary w-full sm:w-auto">
+            <span data-submit-label>{t.submit}</span>
+            <Icon name="arrow-right" size={15} />
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div
+    data-toast
+    hidden
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    class="toast"
+  >
+    <span
+      class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-accent/10 text-accent"
+    >
+      <Icon name="check" size={18} />
+    </span>
+    <div class="min-w-0 flex-1">
+      <p data-toast-title class="text-sm font-medium text-fg"></p>
+      <p data-toast-text class="mt-0.5 text-xs leading-relaxed text-muted"></p>
+    </div>
+    <button
+      type="button"
+      data-toast-close
+      class="toast-close"
+      aria-label={t.closeToast}
+    >
+      <Icon name="close" size={15} />
+    </button>
+  </div>
+</section>
+
+<script>
+  import {
+    isValidContact,
+    isValidMessage,
+    isValidName,
+    isValidService,
+    sanitizeMultiline,
+    sanitizeText,
+  } from '../lib/validation';
+
+  type FieldName = 'name' | 'contact' | 'service' | 'message';
+  type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  const form = document.querySelector<HTMLFormElement>('[data-lead-form]');
+
+  if (form) {
+    const fieldNames: FieldName[] = ['name', 'contact', 'service', 'message'];
+
+    const getField = (name: FieldName): FieldElement | null =>
+      form.elements.namedItem(name) as FieldElement | null;
+
+    const getError = (name: FieldName): HTMLElement | null =>
+      form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+
+    const validators: Record<FieldName, (value: string) => boolean> = {
+      name: isValidName,
+      contact: isValidContact,
+      service: isValidService,
+      message: isValidMessage,
+    };
+
+    const summary = form.querySelector<HTMLElement>('[data-form-error]');
+    const submitButton = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const messageCounter = form.querySelector<HTMLElement>('[data-message-counter]');
+    const toast = document.querySelector<HTMLElement>('[data-toast]');
+    const toastTitle = toast?.querySelector<HTMLElement>('[data-toast-title]');
+    const toastText = toast?.querySelector<HTMLElement>('[data-toast-text]');
+    const toastClose = toast?.querySelector<HTMLButtonElement>('[data-toast-close]');
+
+    let toastTimer: number | undefined;
+    let hideTimer: number | undefined;
+
+    const readValue = (name: FieldName, field: FieldElement): string => {
+      if (name === 'name') return sanitizeText(field.value, 80);
+      if (name === 'contact') return sanitizeText(field.value, 254);
+      if (name === 'message') return sanitizeMultiline(field.value, 2000);
+      return field.value.trim();
+    };
+
+    const setError = (name: FieldName, message: string) => {
+      const field = getField(name);
+      const error = getError(name);
+      field?.setAttribute('aria-invalid', 'true');
+      if (error) {
+        error.textContent = message;
+        error.hidden = false;
+      }
+    };
+
+    const clearError = (name: FieldName) => {
+      const field = getField(name);
+      const error = getError(name);
+      field?.removeAttribute('aria-invalid');
+      if (error) {
+        error.textContent = '';
+        error.hidden = true;
+      }
+    };
+
+    const validateField = (name: FieldName): boolean => {
+      const field = getField(name);
+      if (!field) return true;
+
+      const value = readValue(name, field);
+      const requiredMessage = field.dataset.msgRequired ?? '';
+      const invalidMessage = field.dataset.msgInvalid ?? requiredMessage;
+
+      if (value.length === 0) {
+        setError(name, requiredMessage);
+        return false;
+      }
+
+      if (!validators[name](value)) {
+        setError(name, invalidMessage);
+        return false;
+      }
+
+      clearError(name);
+      return true;
+    };
+
+    const setSubmitting = (active: boolean) => {
+      if (submitButton) submitButton.disabled = active;
+      if (submitLabel) {
+        submitLabel.textContent = active
+          ? form.dataset.submitting ?? ''
+          : form.dataset.submitLabel ?? '';
+      }
+      form.setAttribute('aria-busy', String(active));
+    };
+
+    const hideToast = () => {
+      if (!toast) return;
+      toast.classList.remove('is-visible');
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 260);
+      window.clearTimeout(toastTimer);
+    };
+
+    const showToast = () => {
+      if (!toast) return;
+
+      window.clearTimeout(hideTimer);
+      window.clearTimeout(toastTimer);
+
+      if (toastTitle) toastTitle.textContent = form.dataset.successTitle ?? '';
+      if (toastText) toastText.textContent = form.dataset.successText ?? '';
+
+      toast.hidden = false;
+      requestAnimationFrame(() => toast.classList.add('is-visible'));
+
+      toastTimer = window.setTimeout(hideToast, 6000);
+    };
+
+    const finish = () => {
+      setSubmitting(false);
+      form.reset();
+      for (const name of fieldNames) clearError(name);
+      if (summary) {
+        summary.hidden = true;
+        summary.textContent = '';
+      }
+      if (messageCounter) messageCounter.textContent = '0 / 2000';
+      showToast();
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const honeypot = form.elements.namedItem('website_url');
+      const isBot = honeypot instanceof HTMLInputElement && honeypot.value.trim() !== '';
+
+      if (isBot) {
+        // IMPORTANT: honeypot hits must look like a normal success.
+        setSubmitting(true);
+        window.setTimeout(finish, 700);
+        return;
+      }
+
+      if (summary) {
+        summary.hidden = true;
+        summary.textContent = '';
+      }
+
+      let firstInvalid: FieldElement | null = null;
+
+      for (const name of fieldNames) {
+        const field = getField(name);
+        if (!field) continue;
+
+        field.value = readValue(name, field);
+
+        if (!validateField(name) && !firstInvalid) {
+          firstInvalid = field;
+        }
+      }
+
+      if (firstInvalid) {
+        if (summary) {
+          summary.textContent = form.dataset.errorSummary ?? '';
+          summary.hidden = false;
+        }
+        firstInvalid.focus();
+        return;
+      }
+
+      setSubmitting(true);
+
+      // TODO: send to the Telegram + email webhook.
+      window.setTimeout(finish, 900);
+    });
+
+    for (const name of fieldNames) {
+      const field = getField(name);
+      if (!field) continue;
+
+      field.addEventListener('input', () => clearError(name));
+      field.addEventListener('change', () => clearError(name));
+      field.addEventListener('blur', () => {
+        if (field.value.trim() !== '') validateField(name);
+      });
+    }
+
+    const message = getField('message');
+    if (message && messageCounter) {
+      const updateCounter = () => {
+        messageCounter.textContent = `${message.value.length} / 2000`;
+      };
+      message.addEventListener('input', updateCounter);
+      updateCounter();
+    }
+
+    toastClose?.addEventListener('click', hideToast);
+  }
+</script>

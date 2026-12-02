@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getAlternatePaths, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  title: string;
+  description: string;
+}
+
+const { lang, path, title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://lazystudio.dev');
+const canonical = new URL(path, site);
+const alternate = getAlternatePaths(path);
+const ogLocale = lang === 'uk' ? 'uk_UA' : 'en_US';
+const ogLocaleAlternate = lang === 'uk' ? 'en_US' : 'uk_UA';
+---
+
+<!doctype html>
+<html lang={lang} dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/scripts/theme-init.js"></script>
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090B" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="uk" href={new URL(alternate.uk, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternate.en, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternate.uk, site).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LazyStudio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body class="min-h-dvh">
+    <a href="#main" class="skip-link">{ui[lang].a11y.skipToContent}</a>
+    <Header lang={lang} path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

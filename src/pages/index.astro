@@ -1,0 +1,23 @@
+---
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromPath, ui } from '../i18n';
+
+const lang = getLangFromPath(Astro.url.pathname);
+const t = ui[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  path="/"
+  title={t.meta.home.title}
+  description={t.meta.home.description}
+>
+  <Hero lang={lang} />
+  <Services lang={lang} />
+  <Process lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

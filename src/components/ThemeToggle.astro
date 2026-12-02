@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-label-light={t.nav.themeToLight}
+  data-label-dark={t.nav.themeToDark}
+  aria-label={t.nav.themeToLight}
+  title={t.nav.themeToLight}
+  class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-fg"
+>
+  <Icon name="sun" class="theme-icon-sun" size={17} />
+  <Icon name="moon" class="theme-icon-moon" size={17} />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  if (toggle) {
+    const sync = () => {
+      const isDark = root.dataset.theme !== 'light';
+      const label = isDark ? toggle.dataset.labelLight : toggle.dataset.labelDark;
+
+      if (label) {
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      }
+
+      const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = isDark ? '#09090B' : '#FAFAFA';
+    };
+
+    sync();
+
+    toggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+
+      sync();
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== 'theme') return;
+      root.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+      sync();
+    });
+  }
+</script>

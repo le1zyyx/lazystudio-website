@@ -1,0 +1,61 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="process" class="scroll-mt-24 border-b border-border py-20 sm:py-24">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow={t.process.eyebrow}
+      title={t.process.title}
+      description={t.process.description}
+    />
+
+    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {t.process.steps.map((step, index) => (
+        <li class="rounded-2xl border border-border bg-surface p-5">
+          <div class="flex items-center justify-between">
+            <span
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-mono text-[10px] text-accent-strong"
+            >
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="h-1.5 w-1.5 rounded-full bg-accent/50" aria-hidden="true"></span>
+          </div>
+          <h3 class="mt-7 text-base font-medium text-fg">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div
+      id="stack"
+      class="mt-20 grid scroll-mt-24 gap-8 rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center"
+    >
+      <div>
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          {t.stack.eyebrow}
+        </span>
+        <h3 class="mt-4 text-2xl font-semibold tracking-tight text-fg">{t.stack.title}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-muted">{t.stack.description}</p>
+      </div>
+
+      <ul class="flex flex-wrap gap-2.5">
+        {t.stack.items.map((item) => (
+          <li class="tech-badge">
+            <span class="tech-badge-dot"></span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

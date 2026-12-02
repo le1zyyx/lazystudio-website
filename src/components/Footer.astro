@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../consts';
+import { getHomePath, getLocalizedPath, ui, type Lang } from '../i18n';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const home = getHomePath(lang);
+const privacyPath = getLocalizedPath('/privacy', lang);
+const termsPath = getLocalizedPath('/terms', lang);
+
+const navItems = [
+  { href: `${home}#services`, label: t.nav.services },
+  { href: `${home}#process`, label: t.nav.process },
+  { href: `${home}#stack`, label: t.nav.stack },
+  { href: `${home}#contact`, label: t.nav.contact },
+];
+
+const socials: { label: string; icon: IconName }[] = [
+  { label: 'Telegram', icon: 'telegram' },
+  { label: 'LinkedIn', icon: 'linkedin' },
+  { label: 'Instagram', icon: 'instagram' },
+];
+---
+
+<footer class="border-t border-border bg-surface/50">
+  <div class="container-page py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+      <div class="max-w-xs">
+        <Logo lang={lang} />
+        <p class="mt-4 text-sm leading-relaxed text-muted">{t.footer.tagline}</p>
+        <div
+          class="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-muted"
+        >
+          <Icon name="pin" size={14} class="text-accent" />
+          {t.footer.location}
+        </div>
+      </div>
+
+      <nav aria-label={t.a11y.footerNav}>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+          {t.footer.navTitle}
+        </h2>
+        <ul class="mt-4 space-y-2.5">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm text-muted transition-colors hover:text-fg"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label={t.a11y.legalNav}>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+          {t.footer.legalTitle}
+        </h2>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a
+              href={privacyPath}
+              class="text-sm text-muted transition-colors hover:text-fg"
+            >
+              {t.footer.privacy}
+            </a>
+          </li>
+          <li>
+            <a
+              href={termsPath}
+              class="text-sm text-muted transition-colors hover:text-fg"
+            >
+              {t.footer.terms}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+          {t.footer.contactTitle}
+        </h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg"
+            >
+              <Icon name="mail" size={16} class="text-accent" />
+              {SITE.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.phoneHref}
+              class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg"
+            >
+              <Icon name="phone" size={16} class="text-accent" />
+              {SITE.phone}
+            </a>
+          </li>
+        </ul>
+
+        <ul class="mt-5 flex gap-2" aria-label={t.a11y.social}>
+          {socials.map((social) => (
+            <li>
+              <span
+                class="social-btn"
+                title={`${social.label} — ${t.footer.socialSoon}`}
+              >
+                <Icon name={social.icon} size={16} />
+                <span class="sr-only">{social.label} — {t.footer.socialSoon}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>{t.footer.rights}</p>
+      <p class="font-mono">{t.footer.location}</p>
+    </div>
+  </div>
+</footer>
