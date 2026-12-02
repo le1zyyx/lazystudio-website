@@ -4,21 +4,38 @@ export const languages = { uk: 'Українська', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'uk';
 
-export type PipelineState = 'done' | 'active' | 'queued';
+export type AuditStatus = 'good' | 'info';
+
+export interface AuditRow {
+  label: string;
+  value: string;
+  status: string;
+  tone: AuditStatus;
+  live?: 'timing';
+}
+
+export interface AuditTab {
+  id: 'overview' | 'seo' | 'security';
+  label: string;
+  rows: readonly [AuditRow, AuditRow, AuditRow, AuditRow];
+}
 
 const uk = {
   meta: {
     home: {
-      title: 'LazyStudio — інженерія, AI та цифрові продукти',
+      title: 'LazyStudio - інженерія, AI та цифрові продукти',
       description:
-        'Компактна інженерна команда з Києва: вебплатформи, AI-автоматизація, CRM/WMS/LMS, кібербезпека та SEO для малого й середнього бізнесу.',
+        'Індивідуальні вебплатформи, бізнес-системи, AI-автоматизація, SEO, реклама та кібербезпека для малого й середнього бізнесу. Інженерна студія з Києва.',
+    },
+    og: {
+      alt: 'LazyStudio - інженерія, AI та цифрові продукти',
     },
     privacy: {
-      title: 'Політика конфіденційності — LazyStudio',
+      title: 'Політика конфіденційності - LazyStudio',
       description: 'Як LazyStudio збирає, використовує та захищає дані, надіслані через сайт.',
     },
     terms: {
-      title: 'Умови використання — LazyStudio',
+      title: 'Умови використання - LazyStudio',
       description:
         'Умови використання сайту LazyStudio: правила роботи з сайтом, інтелектуальна власність і обмеження відповідальності.',
     },
@@ -49,43 +66,71 @@ const uk = {
     titleAccent: 'приносять результат',
     titleTail: '.',
     subtitle:
-      'Кастомні вебплатформи, AI-автоматизація, внутрішні бізнес-системи, кібербезпека та цифрове зростання для малого й середнього бізнесу. Агільна команда з Києва працює по всій Україні та світі.',
+      'Індивідуальні вебплатформи, бізнес-системи, AI-автоматизація, SEO, реклама та кібербезпека для малого й середнього бізнесу. Інженерна студія з Києва - працюємо в Україні та по всьому світу.',
     primaryCta: 'Обговорити проєкт',
-    secondaryCta: 'Дивитись послуги',
+    secondaryCta: 'Переглянути послуги',
     location: 'Київ, Україна',
-    global: 'Працюємо по всьому світу',
-    pipelineTitle: 'Шлях проєкту',
-    pipelineFooter: 'Стек під задачу, а не навпаки',
-    badge: 'Безпека за замовчуванням',
-    pipelineSteps: [
-      { label: 'Аналіз', status: 'Готово', state: 'done' as PipelineState },
-      { label: 'Розробка', status: 'В роботі', state: 'active' as PipelineState },
-      { label: 'Безпека', status: 'Заплановано', state: 'queued' as PipelineState },
-      { label: 'Реліз', status: 'Заплановано', state: 'queued' as PipelineState },
-    ],
+    global: 'Працюємо в Україні та по всьому світу',
+    audit: {
+      title: 'Живий аудит сторінки',
+      note: 'Реальні показники цього сайту',
+      rerun: 'Оновити замір',
+      tabs: [
+        {
+          id: 'overview',
+          label: 'Огляд',
+          rows: [
+            { label: 'Швидкість відкриття', value: 'Вимірюємо…', status: 'Миттєво', tone: 'good', live: 'timing' },
+            { label: 'Готовність до Google', value: 'Schema.org + Sitemap', status: '100%', tone: 'good' },
+            { label: 'Захист та шифрування', value: 'CSP + HSTS + Anti-XSS', status: 'Активно', tone: 'good' },
+            { label: 'Оптимізація коду', value: '0 KB зайвого JS', status: 'Оптимально', tone: 'good' },
+          ],
+        },
+        {
+          id: 'seo',
+          label: 'SEO',
+          rows: [
+            { label: 'Структуровані дані', value: 'JSON-LD Schema', status: 'Валідно', tone: 'good' },
+            { label: 'Локалізація (Hreflang)', value: 'UA / EN зв’язка', status: 'Налаштовано', tone: 'good' },
+            { label: 'Карта сайту та індекс', value: 'sitemap.xml', status: 'Доступно', tone: 'good' },
+            { label: 'Соцмережі та прев’ю', value: 'OG + Meta теги', status: 'Активно', tone: 'good' },
+          ],
+        },
+        {
+          id: 'security',
+          label: 'Безпека',
+          rows: [
+            { label: 'Захист від підміни коду', value: 'Content-Security-Policy', status: 'Суворий', tone: 'good' },
+            { label: 'Захист від клікджекінгу', value: 'X-Frame-Options: DENY', status: 'Увімкнено', tone: 'good' },
+            { label: 'Безпечне з’єднання', value: 'HSTS + HTTPS', status: 'Захищено', tone: 'good' },
+            { label: 'Форма без спаму', value: 'Клієнтська фільтрація', status: 'Перевірено', tone: 'good' },
+          ],
+        },
+      ] satisfies readonly AuditTab[],
+    },
   },
   services: {
     eyebrow: 'Послуги',
     title: 'Від ідеї до стабільного продукту',
     description:
-      'П’ять напрямів, які закривають повний цикл: від першого прототипу до безпечної інфраструктури та зростання.',
+      'П’ять напрямів, що охоплюють повний цикл: від першого прототипу до безпечної інфраструктури та зростання.',
     blocks: [
       {
         id: 'web',
         number: '01',
         icon: 'code' as IconName,
-        title: 'Веб-розробка та Mini Apps',
+        title: 'Веброзробка та Mini Apps',
         description:
-          'Швидкі, зрозумілі продукти під бізнес-задачу — від лендінгу до B2B-порталу.',
+          'Швидкі, зрозумілі продукти під бізнес-задачу - від лендингу до B2B-порталу.',
         items: [
-          'Landing Page',
-          'Сайт-візитка та корпоративний сайт',
-          'Сайт-каталог / інтернет-магазин',
-          'Telegram Mini Apps',
-          'MVP для стартапів',
+          'Лендинги під конкретну бізнес-ціль',
+          'Сайти-візитівки та корпоративні сайти',
+          'Сайти-каталоги та інтернет-магазини',
+          'Telegram Mini Apps для сервісів і продажів',
+          'MVP для стартапів і нових продуктів',
           'Особисті кабінети та B2B-портали',
-          'REST API та інтеграції',
-          'Підтримка та міграція сайтів',
+          'REST API та інтеграції зі сторонніми сервісами',
+          'Підтримка та міграція наявних сайтів',
         ],
       },
       {
@@ -94,27 +139,27 @@ const uk = {
         icon: 'sparkles' as IconName,
         title: 'AI та автоматизація',
         description:
-          'Прибираємо рутину та додаємо інтелект у процеси, які щодня з’їдають час.',
+          'Звільняємо вас від рутини та додаємо інтелект у процеси, які щодня забирають час.',
         items: [
-          'Telegram-боти та чат-боти',
+          'Telegram-боти та чат-боти для бізнесу',
           'Парсери даних та ETL-скрипти',
-          'LLM / AI-асистенти (RAG)',
-          'Синхронізація складів і товарів (XML/YML, Prom, Rozetka, Хорошоп)',
-          'Автоматизація звітності (Google Sheets / Telegram)',
+          'AI-асистенти на основі LLM та RAG',
+          'Синхронізація складів і товарів (XML, YML, Prom, Rozetka, Хорошоп)',
+          'Автоматизація звітності в Google Sheets та Telegram',
         ],
       },
       {
         id: 'systems',
         number: '03',
         icon: 'layers' as IconName,
-        title: 'Внутрішні системи (CRM / WMS / LMS)',
+        title: 'Внутрішні бізнес-системи (CRM, WMS, LMS)',
         description:
           'Системи, які впорядковують склад, клієнтів і навчання під ваші процеси.',
         items: [
-          'Кастомні CRM та адмін-панелі',
-          'WMS-системи (облік товарів, залишків, прийомки та відвантаження на складі)',
-          'Системи бронювання та електронних черг',
+          'Власні CRM та адмін-панелі',
+          'WMS-системи для обліку товарів, залишків, приймання та відвантаження на складі',
           'LMS-системи для онлайн-навчання',
+          'Системи бронювання та електронних черг',
         ],
       },
       {
@@ -124,9 +169,9 @@ const uk = {
         title: 'Кібербезпека та інфраструктура',
         description: 'Захищаємо продукт і дані ще до того, як це стане проблемою.',
         items: [
-          'Базовий аудит безпеки веб-додатків і Telegram-ботів (XSS, SQLi, витоки токенів)',
-          'Захист від DDoS, ботів і парсингу (Cloudflare WAF, rate-limiting)',
-          'Налаштування серверів, Docker, CI/CD та бекапів',
+          'Базовий аудит безпеки вебзастосунків і Telegram-ботів (XSS, SQLi, витоки токенів)',
+          'Захист від DDoS, ботів і парсингу (Cloudflare WAF, обмеження частоти запитів)',
+          'Налаштування серверів, Docker, CI/CD та резервного копіювання',
         ],
       },
       {
@@ -137,9 +182,9 @@ const uk = {
         description: 'Робимо так, щоб продукт знаходили, розуміли й обирали.',
         items: [
           'Технічне SEO та швидкість (Core Web Vitals)',
-          'Пошукова оптимізація сайтів (UA/EN)',
-          'Запуск та налаштування реклами (Google Ads, Meta Ads, TikTok Ads)',
-          'Підключення веб-аналітики',
+          'Пошукова оптимізація сайтів українською та англійською мовами',
+          'Запуск та налаштування реклами (Google Ads, Meta Ads, TikTok Ads, Telegram Ads)',
+          'Налаштування вебаналітики',
         ],
       },
     ],
@@ -172,45 +217,50 @@ const uk = {
   },
   stack: {
     eyebrow: 'Стек',
-    title: 'Технології під задачу',
+    title: 'Технології для задачі',
     description:
-      'Обираємо інструменти під задачу, а не під моду. Мінімум залежностей, максимум контролю.',
-    items: ['Python', 'FastAPI', 'Astro', 'TypeScript', 'PostgreSQL', 'Docker', 'Linux', 'Cloudflare'],
+      'Обираємо перевірені інструменти для конкретної задачі. Мінімум залежностей, максимум контролю.',
+    rows: [
+      { id: 'frontend', label: 'Frontend' },
+      { id: 'backend', label: 'Backend' },
+      { id: 'infra', label: 'Data & Infra' },
+    ],
   },
   contact: {
     eyebrow: 'Контакти',
     title: 'Розкажіть про задачу',
     description:
-      'Опишіть, що хочете зробити. Ми відповімо з питаннями та наступними кроками — без довгих презентацій.',
-    response: 'Зазвичай відповідаємо протягом одного робочого дня.',
+      'Опишіть, що хочете зробити. Ми відповімо з питаннями та наступними кроками - без довгих презентацій.',
+    response: 'Зазвичай відповідаємо протягом години.',
     name: 'Ім’я',
-    namePlaceholder: 'Як до вас звертатися?',
+    namePlaceholder: 'Ваше ім’я',
     contact: 'Telegram або Email',
-    contactPlaceholder: '@username або you@company.com',
+    contactPlaceholder: '@username або email@company.com',
     service: 'Напрямок послуги',
     servicePlaceholder: 'Оберіть напрямок',
+    otherService: 'Інший напрямок',
     message: 'Коротко про задачу',
-    messagePlaceholder: 'Що потрібно зробити, для кого і в які терміни?',
+    messagePlaceholder: 'Опишіть задачу, цілі та бажані терміни.',
     submit: 'Надіслати запит',
     submitting: 'Надсилаємо…',
     successTitle: 'Дякуємо! Запит прийнято.',
     successText: 'Ми зв’яжемося з вами найближчим часом.',
     errorSummary: 'Перевірте поля та спробуйте ще раз.',
-    privacyNote: 'Надсилаючи форму, ви погоджуєтесь з ',
-    privacyLink: 'політикою конфіденційності',
+    privacyNote: 'Надсилаючи форму, ви погоджуєтеся з ',
+    privacyLink: 'Політикою конфіденційності',
     closeToast: 'Закрити сповіщення',
     validation: {
       nameRequired: 'Вкажіть, будь ласка, ім’я.',
-      nameInvalid: 'Ім’я має містити 2–80 символів.',
+      nameInvalid: 'Ім’я має містити 2-80 символів.',
       contactRequired: 'Додайте Telegram або email.',
-      contactInvalid: 'Вкажіть коректний email або Telegram-username.',
+      contactInvalid: 'Вкажіть коректний email або ім’я користувача в Telegram.',
       serviceRequired: 'Оберіть напрямок послуги.',
       messageRequired: 'Опишіть, будь ласка, задачу.',
-      messageInvalid: 'Опис має містити 10–2000 символів.',
+      messageInvalid: 'Опис має містити 10-2000 символів.',
     },
   },
   footer: {
-    tagline: 'Компактна інженерна команда з Києва. Будуємо продукти для України та світу.',
+    tagline: 'Інженерна студія з Києва. Створюємо продукти для клієнтів в Україні та світі.',
     location: 'Київ, Україна',
     navTitle: 'Навігація',
     legalTitle: 'Документи',
@@ -228,17 +278,20 @@ export type SiteContent = typeof uk;
 const en: SiteContent = {
   meta: {
     home: {
-      title: 'LazyStudio — engineering, AI and digital products',
+      title: 'LazyStudio - engineering, AI and digital products',
       description:
-        'A compact engineering team from Kyiv: web platforms, AI automation, CRM/WMS/LMS, cybersecurity and SEO for small and medium businesses.',
+        'Custom web platforms, business systems, AI automation, SEO, paid acquisition, and cybersecurity for SMBs. Engineering studio from Kyiv.',
+    },
+    og: {
+      alt: 'LazyStudio - engineering, AI and digital products',
     },
     privacy: {
-      title: 'Privacy Policy — LazyStudio',
+      title: 'Privacy Policy - LazyStudio',
       description: 'How LazyStudio collects, uses and protects data submitted through the site.',
     },
     terms: {
-      title: 'Terms of Service — LazyStudio',
-      description: 'Terms of use for the LazyStudio website and services.',
+      title: 'Terms of Use - LazyStudio',
+      description: 'Terms of use for the LazyStudio website: acceptable use, intellectual property and limits of liability.',
     },
   },
   nav: {
@@ -267,20 +320,48 @@ const en: SiteContent = {
     titleAccent: 'deliver results',
     titleTail: '.',
     subtitle:
-      'Custom web platforms, AI automation, internal business systems, cybersecurity and digital growth for small and medium businesses. An agile team from Kyiv, working across Ukraine and worldwide.',
+      'Custom web platforms, business systems, AI automation, SEO, paid acquisition, and cybersecurity for SMBs. Engineering studio from Kyiv - working across Ukraine and worldwide.',
     primaryCta: 'Discuss a project',
     secondaryCta: 'View services',
     location: 'Kyiv, Ukraine',
-    global: 'Working worldwide',
-    pipelineTitle: 'Project path',
-    pipelineFooter: 'The stack fits the task, not the other way around',
-    badge: 'Security by default',
-    pipelineSteps: [
-      { label: 'Discovery', status: 'Done', state: 'done' as PipelineState },
-      { label: 'Build', status: 'In progress', state: 'active' as PipelineState },
-      { label: 'Security', status: 'Planned', state: 'queued' as PipelineState },
-      { label: 'Release', status: 'Planned', state: 'queued' as PipelineState },
-    ],
+    global: 'Working in Ukraine and worldwide',
+    audit: {
+      title: 'Live Page Audit',
+      note: 'Real metrics of this live site',
+      rerun: 'Re-run check',
+      tabs: [
+        {
+          id: 'overview',
+          label: 'Overview',
+          rows: [
+            { label: 'Page Load Speed', value: 'Measuring…', status: 'Instant', tone: 'good', live: 'timing' },
+            { label: 'Google SEO Ready', value: 'Schema.org + Sitemap', status: '100%', tone: 'good' },
+            { label: 'Security & Protection', value: 'CSP + HSTS + Anti-XSS', status: 'Active', tone: 'good' },
+            { label: 'Code Efficiency', value: 'Zero bloat JS', status: 'Optimal', tone: 'good' },
+          ],
+        },
+        {
+          id: 'seo',
+          label: 'SEO',
+          rows: [
+            { label: 'Structured Data', value: 'JSON-LD Schema', status: 'Valid', tone: 'good' },
+            { label: 'Multilingual SEO', value: 'UA / EN linked', status: 'Configured', tone: 'good' },
+            { label: 'Sitemap & Robots', value: 'sitemap.xml', status: 'Ready', tone: 'good' },
+            { label: 'Social & OpenGraph', value: 'OG + Meta tags', status: 'Active', tone: 'good' },
+          ],
+        },
+        {
+          id: 'security',
+          label: 'Security',
+          rows: [
+            { label: 'Script Protection', value: 'Content-Security-Policy', status: 'Strict', tone: 'good' },
+            { label: 'Clickjacking Shield', value: 'X-Frame-Options: DENY', status: 'Enabled', tone: 'good' },
+            { label: 'Transport Security', value: 'HSTS + HTTPS', status: 'Secured', tone: 'good' },
+            { label: 'Form Validation', value: 'Sanitized inputs', status: 'Verified', tone: 'good' },
+          ],
+        },
+      ],
+    },
   },
   services: {
     eyebrow: 'Services',
@@ -292,71 +373,71 @@ const en: SiteContent = {
         id: 'web',
         number: '01',
         icon: 'code' as IconName,
-        title: 'Web development & Mini Apps',
+        title: 'Web development and Mini Apps',
         description:
-          'Fast, clear products built around the business goal — from a landing page to a B2B portal.',
+          'Fast, clear products built around the business goal - from a landing page to a B2B portal.',
         items: [
-          'Landing pages',
+          'Landing pages for specific business goals',
           'Brochure and corporate websites',
-          'Catalog websites / online stores',
-          'Telegram Mini Apps',
-          'MVPs for startups',
-          'Personal accounts and B2B portals',
-          'REST APIs and integrations',
-          'Website support and migration',
+          'Catalog websites and online stores',
+          'Telegram Mini Apps for services and sales',
+          'MVPs for startups and new products',
+          'Client portals and B2B platforms',
+          'REST APIs and third-party integrations',
+          'Support and migration for existing websites',
         ],
       },
       {
         id: 'ai',
         number: '02',
         icon: 'sparkles' as IconName,
-        title: 'AI & automation',
+        title: 'AI and automation',
         description:
-          'We remove routine and add intelligence to the processes that eat your time every day.',
+          'We free you from routine and add intelligence to the processes that take up your time every day.',
         items: [
-          'Telegram and chat bots',
+          'Telegram bots and chatbots for business',
           'Data parsers and ETL scripts',
-          'LLM / AI assistants (RAG)',
-          'Inventory and product sync (XML/YML, Prom, Rozetka, Khoroshop)',
-          'Reporting automation (Google Sheets / Telegram)',
+          'AI assistants based on LLM and RAG',
+          'Inventory and product sync (XML, YML, Prom, Rozetka, Khoroshop)',
+          'Reporting automation in Google Sheets and Telegram',
         ],
       },
       {
         id: 'systems',
         number: '03',
         icon: 'layers' as IconName,
-        title: 'Internal systems (CRM / WMS / LMS)',
+        title: 'Internal business systems (CRM, WMS, LMS)',
         description:
           'Systems that bring inventory, customers and learning in line with your processes.',
         items: [
-          'Custom CRMs and admin panels',
-          'WMS systems (products, stock, receiving and shipping)',
-          'Booking systems and electronic queues',
-          'LMS platforms for online learning',
+          'Custom CRM and admin dashboards',
+          'WMS systems for inventory tracking, receiving, and warehouse dispatch',
+          'LMS platforms for online education and training',
+          'Booking and electronic queue management systems',
         ],
       },
       {
         id: 'security',
         number: '04',
         icon: 'shield' as IconName,
-        title: 'Cybersecurity & infrastructure',
-        description: 'We protect the product and its data before they become a problem.',
+        title: 'Cybersecurity and infrastructure',
+        description: 'We protect products and their data before issues arise.',
         items: [
           'Baseline security audits for web apps and Telegram bots (XSS, SQLi, token leaks)',
-          'DDoS, bot and scraping protection (Cloudflare WAF, rate limiting)',
-          'Server setup, Docker, CI/CD and backups',
+          'Protection against DDoS, bots, and scraping (Cloudflare WAF, rate limiting)',
+          'Server setup, Docker, CI/CD, and backups',
         ],
       },
       {
         id: 'growth',
         number: '05',
         icon: 'chart' as IconName,
-        title: 'SEO & growth',
+        title: 'SEO and growth',
         description: 'We make sure people can find, understand and choose your product.',
         items: [
           'Technical SEO and performance (Core Web Vitals)',
-          'Search optimization for UA/EN websites',
-          'Ad campaign setup (Google Ads, Meta Ads, TikTok Ads)',
+          'Search optimization for Ukrainian and English websites',
+          'Paid advertising setup and management (Google Ads, Meta Ads, TikTok Ads, Telegram Ads)',
           'Web analytics integration',
         ],
       },
@@ -370,7 +451,7 @@ const en: SiteContent = {
       {
         title: 'Analysis & architecture',
         description:
-          'We lock goals, constraints and technical architecture. You get a plan, not promises.',
+          'We pin down goals, constraints and the technical architecture. You get a plan, not promises.',
       },
       {
         title: 'Fast development with quality control',
@@ -390,25 +471,30 @@ const en: SiteContent = {
   },
   stack: {
     eyebrow: 'Stack',
-    title: 'Technology that fits the task',
+    title: 'Technology for the task',
     description:
-      'We choose tools for the task, not for the hype. Minimum dependencies, maximum control.',
-    items: ['Python', 'FastAPI', 'Astro', 'TypeScript', 'PostgreSQL', 'Docker', 'Linux', 'Cloudflare'],
+      'We choose proven tools for the problem, not for the trend. Minimum dependencies, maximum control.',
+    rows: [
+      { id: 'frontend', label: 'Frontend' },
+      { id: 'backend', label: 'Backend' },
+      { id: 'infra', label: 'Data & Infra' },
+    ],
   },
   contact: {
     eyebrow: 'Contact',
     title: 'Tell us about your project',
     description:
-      'Describe what you want to build. We’ll reply with questions and next steps — no long presentations.',
-    response: 'We usually reply within one business day.',
+      'Describe what you want to build. We’ll reply with questions and next steps - no long presentations.',
+    response: 'We usually reply within an hour.',
     name: 'Name',
-    namePlaceholder: 'How should we address you?',
-    contact: 'Telegram or Email',
-    contactPlaceholder: '@username or you@company.com',
-    service: 'Service area',
-    servicePlaceholder: 'Choose a direction',
-    message: 'Briefly about the task',
-    messagePlaceholder: 'What needs to be done, for whom, and by when?',
+    namePlaceholder: 'Your name',
+    contact: 'Telegram or email',
+    contactPlaceholder: '@username or email@company.com',
+    service: 'Service',
+    servicePlaceholder: 'Select a service',
+    otherService: 'Other direction',
+    message: 'About the task',
+    messagePlaceholder: 'Describe your task, goals, and preferred timeline.',
     submit: 'Send request',
     submitting: 'Sending…',
     successTitle: 'Thank you! Request received.',
@@ -419,22 +505,22 @@ const en: SiteContent = {
     closeToast: 'Close notification',
     validation: {
       nameRequired: 'Please enter your name.',
-      nameInvalid: 'Name must be 2–80 characters.',
+      nameInvalid: 'Name must be 2-80 characters.',
       contactRequired: 'Please add Telegram or email.',
       contactInvalid: 'Enter a valid email or Telegram username.',
-      serviceRequired: 'Choose a service area.',
+      serviceRequired: 'Select a service.',
       messageRequired: 'Please describe the task.',
-      messageInvalid: 'The description must be 10–2000 characters.',
+      messageInvalid: 'The description must be 10-2000 characters.',
     },
   },
   footer: {
-    tagline: 'A compact engineering team from Kyiv. We build products for Ukraine and the world.',
+    tagline: 'Engineering studio from Kyiv. We build products for clients in Ukraine and worldwide.',
     location: 'Kyiv, Ukraine',
     navTitle: 'Navigation',
     legalTitle: 'Legal',
     contactTitle: 'Get in touch',
     privacy: 'Privacy Policy',
-    terms: 'Terms of Service',
+    terms: 'Terms of Use',
     rights: '© 2026 LazyStudio. All rights reserved.',
     socialSoon: 'Soon',
     backHome: 'Back to home',

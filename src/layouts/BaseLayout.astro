@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { getAlternatePaths, ui, type Lang } from '../i18n';
+import { SITE } from '../consts';
 
 interface Props {
   lang: Lang;
@@ -13,10 +14,96 @@ interface Props {
 
 const { lang, path, title, description } = Astro.props;
 const site = Astro.site ?? new URL('https://lazystudio.dev');
+const siteUrl = site.href;
 const canonical = new URL(path, site);
 const alternate = getAlternatePaths(path);
 const ogLocale = lang === 'uk' ? 'uk_UA' : 'en_US';
 const ogLocaleAlternate = lang === 'uk' ? 'en_US' : 'uk_UA';
+const isHome = path === '/' || path === '/en';
+const ogImage = new URL('/og-image.png', site).href;
+
+const serviceArea = [
+  { '@type': 'Country', name: 'Ukraine' },
+  {
+    '@type': 'GeoCircle',
+    geoMidpoint: { '@type': 'GeoCoordinates', latitude: 50.45, longitude: 30.52 },
+    geoRadius: 6371,
+  },
+];
+
+const contactPoint = {
+  '@type': 'ContactPoint',
+  email: SITE.email,
+  contactType: 'customer support',
+  availableLanguage: [lang === 'uk' ? 'uk-UA' : 'en-US'],
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'LazyStudio',
+  url: siteUrl,
+  logo: new URL('/favicon.svg', site).href,
+  email: SITE.email,
+  description: ui[lang].meta.home.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Kyiv', addressCountry: 'UA' },
+  areaServed: serviceArea,
+  contactPoint,
+};
+
+const professionalServiceSchema = { ...organizationSchema, '@type': 'ProfessionalService' };
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'LazyStudio',
+  url: siteUrl,
+  description: ui[lang].meta.home.description,
+  inLanguage: ['uk-UA', 'en-US'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'LazyStudio',
+    url: siteUrl,
+  },
+};
+
+const serviceSchemas = ui[lang].services.blocks.map((block) => ({
+  '@type': 'Service',
+  name: block.title,
+  description: block.description,
+  url: siteUrl,
+  provider: {
+    '@type': 'Organization',
+    name: 'LazyStudio',
+    url: siteUrl,
+  },
+  areaServed: serviceArea,
+}));
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: ui[lang].services.title,
+  itemListElement: serviceSchemas.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: service,
+  })),
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description: description,
+  url: canonical.href,
+  inLanguage: lang,
+  isPartOf: {
+    '@type': 'Organization',
+    name: 'LazyStudio',
+    url: siteUrl,
+  },
+};
 ---
 
 <!doctype html>
@@ -39,16 +126,33 @@ const ogLocaleAlternate = lang === 'uk' ? 'en_US' : 'uk_UA';
     <link rel="alternate" hreflang="x-default" href={new URL(alternate.uk, site).href} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="LazyStudio" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ui[lang].meta.og.alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ui[lang].meta.og.alt} />
+
+    {isHome ? (
+      <>
+        <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+        <script type="application/ld+json" set:html={JSON.stringify(professionalServiceSchema)} />
+        <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+        <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+      </>
+    ) : (
+      <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+    )}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>

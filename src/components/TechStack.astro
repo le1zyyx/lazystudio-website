@@ -1,0 +1,66 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { techIcons, techStack, type TechIcon } from '../lib/tech';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].stack;
+
+const groupSize = 4;
+const rows: { label: string; techs: (typeof techStack)[number][] }[] = [];
+for (let i = 0; i < techStack.length; i += groupSize) {
+  rows.push({
+    label: t.rows[Math.floor(i / groupSize)]?.label ?? t.eyebrow,
+    techs: techStack.slice(i, i + groupSize),
+  });
+}
+---
+
+<section id="stack" class="scroll-mt-16 border-b border-border py-16 md:py-20">
+  <div class="container-page">
+    <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
+
+    {rows.map((row) => (
+      <div class="mt-10 first:mt-0">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">{row.label}</h3>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {row.techs.map((tech) => {
+            const icon: TechIcon = techIcons[tech.id];
+            return (
+              <li class="tech-tile">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox={icon.viewBox}
+                  width="28"
+                  height="28"
+                  fill="currentColor"
+                  stroke="none"
+                  style="fill: currentColor; stroke: none;"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  {icon.content ? (
+                    <Fragment set:html={icon.content} />
+                  ) : (
+                    <path
+                      d={icon.path}
+                      fill-rule={icon.fillRule}
+                      fill="currentColor"
+                      stroke="none"
+                      style="fill: currentColor !important; stroke: none !important;"
+                    />
+                  )}
+                </svg>
+                <span class="text-[0.8125rem] font-medium leading-tight">{tech.label}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

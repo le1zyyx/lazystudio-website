@@ -3,6 +3,7 @@ import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
 import Process from '../components/Process.astro';
 import Services from '../components/Services.astro';
+import TechStack from '../components/TechStack.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromPath, ui } from '../i18n';
 
@@ -19,5 +20,6 @@ const t = ui[lang];
   <Hero lang={lang} />
   <Services lang={lang} />
   <Process lang={lang} />
+  <TechStack lang={lang} />
   <Contact lang={lang} />
 </BaseLayout>

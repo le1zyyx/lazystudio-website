@@ -22,8 +22,8 @@ const navItems = [
   { href: `${home}#contact`, label: t.nav.contact },
 ];
 
-const socials: { label: string; icon: IconName }[] = [
-  { label: 'Telegram', icon: 'telegram' },
+const socials: { label: string; icon: IconName; href?: string }[] = [
+  { label: 'Telegram', icon: 'telegram', href: SITE.telegram },
   { label: 'LinkedIn', icon: 'linkedin' },
   { label: 'Instagram', icon: 'instagram' },
 ];
@@ -110,16 +110,29 @@ const socials: { label: string; icon: IconName }[] = [
           </li>
         </ul>
 
-        <ul class="mt-5 flex gap-2" aria-label={t.a11y.social}>
+        <ul class="mt-5 flex items-center gap-2.5" aria-label={t.a11y.social}>
           {socials.map((social) => (
             <li>
-              <span
-                class="social-btn"
-                title={`${social.label} — ${t.footer.socialSoon}`}
-              >
-                <Icon name={social.icon} size={16} />
-                <span class="sr-only">{social.label} — {t.footer.socialSoon}</span>
-              </span>
+              {social.href ? (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-btn h-11 w-11 rounded-xl"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  <Icon name={social.icon} size={18} />
+                </a>
+              ) : (
+                <span
+                  class="social-btn h-11 w-11 rounded-xl"
+                  title={`${social.label} - ${t.footer.socialSoon}`}
+                >
+                  <Icon name={social.icon} size={18} />
+                  <span class="sr-only">{social.label} - {t.footer.socialSoon}</span>
+                </span>
+              )}
             </li>
           ))}
         </ul>

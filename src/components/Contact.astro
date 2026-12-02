@@ -13,7 +13,7 @@ const t = ui[lang].contact;
 const privacyPath = getLocalizedPath('/privacy', lang);
 ---
 
-<section id="contact" class="scroll-mt-24 border-b border-border py-20 sm:py-24">
+<section id="contact" class="scroll-mt-16 border-b border-border py-16 md:py-20">
   <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
     <div class="lg:sticky lg:top-24 lg:self-start">
       <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
@@ -27,6 +27,16 @@ const privacyPath = getLocalizedPath('/privacy', lang);
             <Icon name="mail" size={16} />
           </span>
           {SITE.email}
+        </a>
+
+        <a
+          href={SITE.phoneHref}
+          class="flex items-center gap-3 text-sm text-muted transition-colors hover:text-fg"
+        >
+          <span class="icon-box h-9 w-9">
+            <Icon name="phone" size={16} />
+          </span>
+          {SITE.phone}
         </a>
 
         <div class="flex items-center gap-3 text-sm text-muted">
@@ -116,6 +126,7 @@ const privacyPath = getLocalizedPath('/privacy', lang);
                 {ui[lang].services.blocks.map((block) => (
                   <option value={block.id}>{block.title}</option>
                 ))}
+                <option value="other">{t.otherService}</option>
               </select>
               <Icon
                 name="chevron-down"

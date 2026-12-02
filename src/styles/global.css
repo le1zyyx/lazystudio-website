@@ -29,13 +29,13 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --fg: #18181b;
-  --muted: #52525b;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --fg: #09090b;
+  --muted: #334155;
   --accent: #059669;
   --accent-strong: #047857;
   --accent-ink: #022c22;
@@ -46,7 +46,7 @@
   --danger-border: #dc2626;
 
   --accent-soft: color-mix(in oklab, var(--accent) 10%, transparent);
-  --glow: color-mix(in oklab, var(--accent) 16%, transparent);
+  --glow: color-mix(in oklab, var(--accent) 14%, transparent);
 }
 
 @theme inline {
@@ -70,7 +70,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -168,7 +167,6 @@
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1;
-    white-space: nowrap;
     transition:
       background-color 0.2s ease,
       border-color 0.2s ease,
@@ -247,32 +245,40 @@
     transform: translateY(-2px);
   }
 
-  .tech-badge {
-    display: inline-flex;
+  .tech-tile {
+    display: flex;
+    min-height: 6.25rem;
+    flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 0.875rem;
     background-color: var(--surface);
-    padding: 0.5rem 0.875rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    padding: 1.375rem 0.75rem;
+    text-align: center;
     color: var(--muted);
     transition:
-      border-color 0.2s ease,
-      color 0.2s ease;
+      border-color 0.22s ease,
+      background-color 0.22s ease,
+      color 0.22s ease,
+      transform 0.22s ease;
   }
 
-  .tech-badge:hover {
-    border-color: color-mix(in oklab, var(--accent) 42%, var(--border));
+  .tech-tile:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+    background-color: color-mix(in oklab, var(--accent) 6%, var(--surface));
     color: var(--fg);
+    transform: translateY(-2px);
   }
 
-  .tech-badge-dot {
-    width: 0.3125rem;
-    height: 0.3125rem;
-    border-radius: 999px;
-    background-color: var(--accent);
+  .tech-tile svg {
+    color: var(--fg);
+    transition: color 0.22s ease;
+  }
+
+  .tech-tile:hover svg {
+    color: var(--accent);
   }
 
   .field-label {
@@ -330,13 +336,13 @@
   .social-btn {
     display: inline-flex;
     width: 2.25rem;
-    height: 2.25rem;
+    height: 2.75rem;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: 0.625rem;
     background-color: var(--surface);
-    color: var(--muted);
+    color: var(--fg);
     transition:
       border-color 0.2s ease,
       color 0.2s ease,
@@ -344,7 +350,7 @@
   }
 
   .social-btn:hover {
-    border-color: color-mix(in oklab, var(--accent) 42%, var(--border));
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--border-strong));
     background-color: var(--surface-2);
     color: var(--accent);
   }
@@ -365,6 +371,17 @@
 
   .skip-link:focus {
     top: 1rem;
+  }
+
+  .logo-eagle {
+    mix-blend-mode: screen;
+  }
+
+  html:not(.dark)[data-theme="light"] .logo-eagle,
+  html[data-theme="light"] .logo-eagle,
+  .light .logo-eagle {
+    filter: invert(1);
+    mix-blend-mode: multiply;
   }
 
   .hero-grid {
@@ -394,42 +411,57 @@
     filter: blur(52px);
   }
 
-  .legal-prose {
+  .legal-prose section + section {
     margin-top: 2.5rem;
-  }
-
-  .legal-prose section {
-    margin-top: 2.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2.5rem;
   }
 
   .legal-prose h2 {
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
     font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--fg);
   }
 
   .legal-prose p {
-    margin-top: 0.75rem;
-    font-size: 0.9375rem;
+    margin-top: 1rem;
+    font-size: 1rem;
     line-height: 1.8;
     color: var(--muted);
   }
 
   .legal-prose ul {
-    margin-top: 0.75rem;
+    margin-top: 1rem;
     display: grid;
-    gap: 0.5rem;
+    gap: 0.625rem;
     padding-left: 1.25rem;
     list-style: disc;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.75;
     color: var(--muted);
+  }
+
+  .legal-prose li::marker {
+    color: var(--accent);
+  }
+
+  .legal-prose strong {
+    color: var(--fg);
+    font-weight: 600;
   }
 
   .legal-prose a {
     color: var(--accent-strong);
     text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
     text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .legal-prose a:hover {
+    text-decoration-color: var(--accent-strong);
   }
 
   .toast {

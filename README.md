@@ -1,6 +1,6 @@
 # LazyStudio
 
-Bilingual (Ukrainian / English) single-page website for LazyStudio — a compact
+Bilingual (Ukrainian / English) single-page website for LazyStudio — an engineering
 engineering and digital studio based in Kyiv, Ukraine.
 
 ## Stack

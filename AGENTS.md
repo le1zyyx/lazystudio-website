@@ -6,11 +6,15 @@ This file is the source of truth for architecture, design, localization, securit
 quality rules. Read it fully before making changes. If a request conflicts with this
 document, stop and ask — do not silently relax a rule.
 
+For current decisions, approved settings, and open work, also read
+[`PROJECT_STATE.md`](./PROJECT_STATE.md). It is a lightweight, Git-tracked memory file
+that every fresh session and subagent should load after this document.
+
 ---
 
 ## 1. Project at a glance
 
-A marketing website for a compact engineering & digital studio based in Kyiv, Ukraine.
+A marketing website for an engineering & digital studio based in Kyiv, Ukraine.
 The studio builds software for clients in Ukraine and worldwide. The site presents the
 team as **"ми" / "we"** — never as named individuals.
 
@@ -35,7 +39,8 @@ team as **"ми" / "we"** — never as named individuals.
 - **NEVER** introduce a heavy client-side UI framework. Interactivity is vanilla
   TypeScript in small, scoped modules.
 - **Palette is fixed**: dark `#09090B` with muted emerald `#10B981`; the light theme
-  (`#FAFAFA`, `#047857` text accents) exists only behind the theme switcher.
+  (pure `#FFFFFF`, `#059669` accents, `#047857` text accents) exists only behind the
+  theme switcher.
 - **Comments are noise**: write self-explanatory code. No obvious or decorative
   comments. Only concise `// IMPORTANT:` or `// TODO:` notes at secrets, the
   Telegram/Email webhook, or security-header configuration.
@@ -262,7 +267,7 @@ Every page must set:
 ### 5.4 Copy and brand voice
 
 - Refer to the studio as **"ми" / "we"**. No "I", no named founders.
-- State the positioning plainly: a compact, agile engineering & digital team
+- State the positioning plainly: an engineering & digital studio
   (Engineering, Security, Product Management, QA) based in Kyiv, Ukraine, working
   across Ukraine and globally.
 - Tone: calm, precise, confident. No hype, no buzzword stacking, no fake metrics,
@@ -281,11 +286,12 @@ hardcode hex values in components.
 
 | Token | Dark | Light | Usage |
 | --- | --- | --- | --- |
-| `--bg` | `#09090B` | `#FAFAFA` | Page background |
-| `--surface` | `#111113` | `#FFFFFF` | Cards, header, panels |
-| `--border` | `#27272A` | `#E4E4E7` | Hairlines, dividers |
-| `--fg` | `#F4F4F5` | `#18181B` | Primary text |
-| `--muted` | `#A1A1AA` | `#52525B` | Secondary text (light value derived for AA) |
+| `--bg` | `#09090B` | `#FFFFFF` | Page background |
+| `--surface` | `#111113` | `#F8FAFC` | Cards, header, panels |
+| `--surface-2` | `#17171A` | `#F1F5F9` | Elevated controls, hover fills |
+| `--border` | `#27272A` | `#E2E8F0` | Hairlines, dividers |
+| `--fg` | `#F4F4F5` | `#09090B` | Primary text |
+| `--muted` | `#A1A1AA` | `#334155` | Secondary text (light value derived for AA) |
 | `--accent` | `#10B981` | `#059669` | Links, focus, primary actions |
 | `--accent-strong` | `#34D399` | `#047857` | Hover/pressed, small text on light |
 
@@ -366,11 +372,11 @@ Rules:
 }
 
 [data-theme="light"] {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --border: #e4e4e7;
-  --fg: #18181b;
-  --muted: #52525b;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --fg: #09090b;
+  --muted: #334155;
   --accent: #059669;
   --accent-strong: #047857;
 }
@@ -558,6 +564,8 @@ Before reporting a task complete, verify all of the following:
 - [ ] No hardcoded copy in components — all strings come from `src/i18n/`.
 - [ ] No unnecessary comments; only `// IMPORTANT:` / `// TODO:` at secrets, the
       webhook, or security headers.
+- [ ] `PROJECT_STATE.md` reflects any changed architecture decision, approved
+      setting, or newly finished/pending task.
 
 If a check cannot be run in the current environment, say so explicitly in the final
 summary instead of claiming it passed.
