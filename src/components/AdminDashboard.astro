@@ -1,0 +1,1300 @@
+---
+import AdminControls from './AdminControls.astro';
+import Icon from './Icon.astro';
+import { ui } from '../i18n';
+
+const t = ui.uk.admin;
+
+const kpis = [
+  { key: 'total', icon: 'users' },
+  { key: 'new', icon: 'inbox' },
+  { key: 'progress', icon: 'progress' },
+  { key: 'done', icon: 'check-circle' },
+] as const;
+
+const filters = [
+  { id: 'all', path: 'all', label: t.filters.all },
+  { id: 'new', path: 'new', label: t.filters.new },
+  { id: 'in_progress', path: 'progress', label: t.filters.progress },
+  { id: 'done', path: 'done', label: t.filters.done },
+] as const;
+
+const payload = JSON.stringify({
+  copy: { uk: ui.uk.admin, en: ui.en.admin },
+  services: {
+    uk: Object.fromEntries(ui.uk.services.blocks.map((block) => [block.id, block.title])),
+    en: Object.fromEntries(ui.en.services.blocks.map((block) => [block.id, block.title])),
+  },
+}).replace(/</g, '\\u003c');
+---
+
+<div class="min-h-dvh bg-bg text-fg" data-admin-app data-admin-payload={payload}>
+  <h1 class="sr-only">LazyStudio Admin</h1>
+
+  <main
+    data-admin-login
+    class="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 py-10"
+  >
+    <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="hero-glow pointer-events-none absolute -top-24 left-1/2 h-80 w-[36rem] -translate-x-1/2"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative w-full max-w-sm">
+      <div class="mb-5 flex items-center justify-between gap-3">
+        <a href="/" data-admin-home-link class="group inline-flex items-center gap-2.5 rounded-lg">
+          <img
+            src="/eagle-ref.jpeg"
+            alt="LazyStudio"
+            width="28"
+            height="28"
+            decoding="async"
+            class="logo-eagle h-7 w-7 object-contain"
+          />
+          <span class="text-[15px] font-semibold tracking-tight text-fg">
+            Lazy<span class="text-accent-strong">Studio</span>
+          </span>
+        </a>
+        <AdminControls />
+      </div>
+
+      <div
+        class="admin-login-card rounded-2xl border border-border bg-surface p-6 shadow-2xl shadow-black/20 sm:p-7"
+      >
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="login.eyebrow">{t.login.eyebrow}</span>
+        </span>
+
+        <h2
+          data-login-heading
+          tabindex="-1"
+          class="mt-4 text-2xl font-semibold tracking-tight text-fg focus-visible:outline-none"
+          data-i18n="login.title"
+        >
+          {t.login.title}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted" data-i18n="login.description">
+          {t.login.description}
+        </p>
+
+        <form data-login-form novalidate class="mt-6">
+          <label for="admin-password" class="field-label" data-i18n="login.password">
+            {t.login.password}
+          </label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            spellcheck="false"
+            class="field-input"
+            placeholder={t.login.passwordPlaceholder}
+            data-i18n-placeholder="login.passwordPlaceholder"
+            data-login-password
+            aria-describedby="admin-login-error"
+          />
+          <p id="admin-login-error" data-login-error role="alert" class="field-error" hidden></p>
+          <button type="submit" data-login-submit class="btn btn-primary mt-4 w-full">
+            <span data-login-label data-i18n="login.submit">{t.login.submit}</span>
+          </button>
+        </form>
+
+        <div
+          class="my-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-muted"
+        >
+          <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+          <span data-i18n="login.or">{t.login.or}</span>
+          <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+        </div>
+
+        <button type="button" data-demo-login class="btn btn-secondary w-full">
+          <Icon name="users" size={15} />
+          <span data-i18n="login.demo">{t.login.demo}</span>
+        </button>
+
+        <p class="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-muted">
+          <Icon name="sparkles" size={13} class="mt-0.5 flex-none text-accent" />
+          <span data-i18n="login.demoNote">{t.login.demoNote}</span>
+        </p>
+        <p class="mt-2 flex items-start gap-2 text-[11px] leading-relaxed text-muted">
+          <Icon name="lock" size={13} class="mt-0.5 flex-none text-accent" />
+          <span data-i18n="login.secureNote">{t.login.secureNote}</span>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div data-admin-shell hidden>
+    <a href="#admin-main" class="skip-link" data-i18n="skipLink">{ui.uk.a11y.skipToContent}</a>
+    <header class="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+        <div class="flex min-w-0 items-center gap-2">
+          <a
+            href="/"
+            data-admin-home-link
+            class="group inline-flex min-w-0 items-center gap-2.5 rounded-lg"
+          >
+            <img
+              src="/eagle-ref.jpeg"
+              alt="LazyStudio"
+              width="28"
+              height="28"
+              decoding="async"
+              class="logo-eagle h-7 w-7 flex-none object-contain"
+            />
+            <span class="truncate text-[15px] font-semibold tracking-tight text-fg">
+              Lazy<span class="text-accent-strong">Studio</span>
+            </span>
+          </a>
+          <span
+            class="hidden rounded-md border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-strong sm:inline"
+          >
+            {t.brand.suffix}
+          </span>
+          <span
+            data-demo-badge
+            hidden
+            class="max-sm:hidden rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted"
+            data-i18n="topbar.demoBadge"
+          >
+            {t.topbar.demoBadge}
+          </span>
+        </div>
+
+        <div class="flex flex-none items-center gap-2">
+          <AdminControls />
+          <a
+            href="/"
+            data-admin-site-link
+            data-i18n-aria-label="topbar.site"
+            aria-label={t.topbar.site}
+            class="btn btn-secondary h-9 px-2.5 text-xs"
+          >
+            <span class="hidden sm:inline" data-i18n="topbar.site">{t.topbar.site}</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+          <button
+            type="button"
+            data-logout
+            data-i18n-aria-label="topbar.logout"
+            aria-label={t.topbar.logout}
+            class="btn btn-secondary h-9 px-2.5 text-xs"
+          >
+            <Icon name="logout" size={14} />
+            <span class="hidden sm:inline" data-i18n="topbar.logout">{t.topbar.logout}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="admin-main" tabindex="-1" class="mx-auto max-w-6xl px-5 py-8 focus-visible:outline-none md:py-10">
+      <div class="flex flex-col gap-1">
+        <h2
+          data-admin-heading
+          tabindex="-1"
+          class="text-2xl font-semibold tracking-tight text-fg focus-visible:outline-none md:text-3xl"
+          data-i18n="dashboard.title"
+        >
+          {t.dashboard.title}
+        </h2>
+        <p class="text-sm text-muted" data-i18n="dashboard.subtitle">{t.dashboard.subtitle}</p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {kpis.map((card) => (
+          <div class="rounded-xl border border-border bg-surface p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-muted" data-i18n={`kpi.${card.key}`}>
+                {t.kpi[card.key]}
+              </span>
+              <Icon name={card.icon} size={15} class="text-accent" />
+            </div>
+            <p
+              class="mt-2.5 font-mono text-2xl font-semibold tabular-nums text-fg"
+              data-kpi={card.key}
+            >
+              0
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-4 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <section
+          class="rounded-xl border border-border bg-surface p-5"
+          aria-labelledby="availability-title"
+        >
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2
+                id="availability-title"
+                class="text-sm font-semibold text-fg"
+                data-i18n="availability.title"
+              >
+                {t.availability.title}
+              </h2>
+              <p class="mt-1 text-xs text-muted" data-i18n="availability.description">
+                {t.availability.description}
+              </p>
+            </div>
+            <span
+              data-availability-badge
+              data-state="open"
+              class="ml-auto rounded-full border px-2.5 py-1 text-[11px] font-medium"
+            >
+              {t.availability.openShort}
+            </span>
+          </div>
+
+          <div class="mt-4 flex items-center gap-3 rounded-lg border border-border bg-bg/60 p-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-availability-toggle
+              aria-labelledby="availability-label"
+              class="admin-switch"
+            >
+              <span class="admin-switch-thumb"></span>
+            </button>
+            <p id="availability-label" data-availability-label class="text-sm font-medium text-fg">
+              {t.availability.open}
+            </p>
+          </div>
+        </section>
+
+        <section class="rounded-xl border border-border bg-surface p-5">
+          <h2 class="text-sm font-semibold text-fg" data-i18n="actions.title">{t.actions.title}</h2>
+          <p class="mt-1 text-xs text-muted" data-i18n="actions.description">
+            {t.actions.description}
+          </p>
+          <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+            <button type="button" data-seed class="btn btn-secondary justify-start text-xs">
+              <Icon name="plus" size={14} />
+              <span data-i18n="actions.seed">{t.actions.seed}</span>
+            </button>
+            <button type="button" data-export class="btn btn-secondary justify-start text-xs">
+              <Icon name="download" size={14} />
+              <span data-i18n="actions.export">{t.actions.export}</span>
+            </button>
+          </div>
+          <p data-seed-hint class="mt-3 text-[11px] leading-relaxed text-muted"></p>
+        </section>
+      </div>
+
+      <section class="mt-8" aria-labelledby="leads-heading">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2
+              id="leads-heading"
+              class="text-lg font-semibold tracking-tight text-fg"
+              data-i18n="leads.title"
+            >
+              {t.leads.title}
+            </h2>
+            <p class="text-xs text-muted" data-i18n="leads.description">
+              {t.leads.description}
+            </p>
+          </div>
+          <p class="font-mono text-[11px] text-muted" data-leads-count></p>
+        </div>
+
+        <div class="mt-4 overflow-hidden rounded-xl border border-border bg-surface">
+          <div
+            class="flex flex-col gap-3 border-b border-border p-3 lg:flex-row lg:items-center lg:justify-between"
+          >
+            <div class="relative w-full lg:max-w-sm">
+              <Icon
+                name="search"
+                size={15}
+                class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+              />
+              <input
+                type="search"
+                data-search
+                class="field-input pl-9"
+                placeholder={t.search.placeholder}
+                data-i18n-placeholder="search.placeholder"
+                data-i18n-aria-label="search.label"
+                aria-label={t.search.label}
+              />
+            </div>
+
+            <div
+              role="tablist"
+              aria-label={t.leads.title}
+              data-filter-tabs
+              class="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center"
+            >
+              {filters.map((filter) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`filter-${filter.id}`}
+                  aria-controls="leads-panel"
+                  aria-selected={filter.id === 'all' ? 'true' : 'false'}
+                  tabindex={filter.id === 'all' ? 0 : -1}
+                  data-filter={filter.id}
+                  class="inline-flex items-center justify-between gap-1.5 rounded-md border border-transparent px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-fg"
+                >
+                  <span data-i18n={`filters.${filter.path}`}>{filter.label}</span>
+                  <span
+                    data-filter-count={filter.id}
+                    class="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted"
+                  >
+                    0
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            class="hidden border-b border-border bg-surface-2/40 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted md:grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.4fr)_8rem_5.5rem] md:gap-4"
+          >
+            <span data-i18n="table.client">{t.table.client}</span>
+            <span data-i18n="table.contact">{t.table.contact}</span>
+            <span data-i18n="table.service">{t.table.service}</span>
+            <span data-i18n="table.message">{t.table.message}</span>
+            <span data-i18n="table.status">{t.table.status}</span>
+            <span class="text-right" data-i18n="table.actions">{t.table.actions}</span>
+          </div>
+
+          <div
+            id="leads-panel"
+            role="tabpanel"
+            aria-labelledby="leads-heading"
+            tabindex="0"
+            class="focus-visible:outline-none"
+          >
+            <div data-leads-list role="list" class="divide-y divide-border"></div>
+
+            <div data-empty-state hidden class="px-6 py-12 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-2 text-muted"
+              >
+                <Icon name="inbox" size={18} />
+              </span>
+              <p data-empty-title class="mt-3 text-sm font-medium text-fg"></p>
+              <p data-empty-text class="mt-1 text-xs text-muted"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-border">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p data-i18n="footer.note">{t.footer.note}</p>
+        <p class="inline-flex items-center gap-1.5 font-mono">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span data-i18n="footer.local">{t.footer.local}</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div
+    data-admin-toast
+    hidden
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    class="toast"
+  >
+    <span
+      class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-accent/10 text-accent"
+    >
+      <Icon name="check" size={18} />
+    </span>
+    <p data-admin-toast-text class="min-w-0 flex-1 self-center text-xs leading-relaxed text-fg"></p>
+    <button
+      type="button"
+      data-admin-toast-close
+      class="toast-close"
+      data-i18n-aria-label="toast.close"
+      aria-label={t.toast.close}
+    >
+      <Icon name="close" size={15} />
+    </button>
+  </div>
+</div>
+
+<style>
+  .admin-login-card {
+    animation: admin-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .admin-switch {
+    position: relative;
+    display: inline-flex;
+    width: 2.75rem;
+    height: 1.5rem;
+    flex: none;
+    align-items: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background-color: var(--surface-2);
+    padding: 2px;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .admin-switch[aria-checked='true'] {
+    border-color: var(--accent);
+    background-color: var(--accent);
+  }
+
+  .admin-switch-thumb {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 999px;
+    background-color: var(--muted);
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .admin-switch[aria-checked='true'] .admin-switch-thumb {
+    transform: translateX(1.25rem);
+    background-color: var(--accent-ink);
+  }
+
+  [data-availability-badge][data-state='open'] {
+    border-color: color-mix(in oklab, var(--accent) 35%, transparent);
+    background-color: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--accent-strong);
+  }
+
+  [data-availability-badge][data-state='next_month'] {
+    border-color: var(--border-strong);
+    background-color: var(--surface-2);
+    color: var(--muted);
+  }
+
+  [data-filter][aria-selected='true'] {
+    border-color: color-mix(in oklab, var(--accent) 35%, transparent);
+    background-color: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--accent-strong);
+  }
+
+  [data-filter][aria-selected='true'] [data-filter-count] {
+    background-color: color-mix(in oklab, var(--accent) 16%, transparent);
+    color: var(--accent-strong);
+  }
+
+  [data-seed]:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  @keyframes admin-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .admin-login-card {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import type { Lang, SiteContent } from '../i18n';
+  import {
+    ADMIN_LOCK_MS,
+    ADMIN_MAX_ATTEMPTS,
+    ADMIN_PASSWORD_SHA256,
+    hashesMatch,
+    sha256Hex,
+  } from '../lib/admin-auth';
+  import {
+    AVAILABILITY_STORAGE_KEY,
+    buildDemoLeads,
+    DEMO_LEADS,
+    LEADS_STORAGE_KEY,
+    LEAD_STATUSES,
+    leadsToCsv,
+    readAvailability,
+    readLeads,
+    writeAvailability,
+    writeLeads,
+    type Availability,
+    type Lead,
+    type LeadStatus,
+  } from '../lib/leads';
+
+  type AdminCopy = SiteContent['admin'];
+  type Filter = 'all' | LeadStatus;
+
+  interface AdminPayload {
+    copy: Record<Lang, AdminCopy>;
+    services: Record<Lang, Record<string, string>>;
+  }
+
+  interface LoginGuard {
+    attempts: number;
+    lockedUntil: number;
+  }
+
+  const app = document.querySelector<HTMLElement>('[data-admin-app]');
+
+  if (app) {
+    const SESSION_KEY = 'lazystudio_admin_session_v1';
+    const GUARD_KEY = 'lazystudio_admin_lock_v1';
+    const LANG_KEY = 'lazystudio_admin_lang_v1';
+    const LEADS_GRID =
+      'md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.4fr)_8rem_5.5rem]';
+
+    const payload = JSON.parse(app.dataset.adminPayload ?? '{}') as AdminPayload;
+    const localeFor = (value: Lang): string => (value === 'uk' ? 'uk-UA' : 'en-GB');
+    const statusPath: Record<LeadStatus, string> = {
+      new: 'statuses.new',
+      in_progress: 'statuses.progress',
+      done: 'statuses.done',
+    };
+    const deleteButtonClass =
+      'inline-flex items-center justify-center rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-danger-border hover:text-danger';
+    const confirmButtonClass =
+      'inline-flex items-center justify-center rounded-md border border-danger-border bg-danger/10 px-2.5 py-1.5 text-xs font-medium text-danger transition-colors';
+
+    const loginView = app.querySelector<HTMLElement>('[data-admin-login]');
+    const shell = app.querySelector<HTMLElement>('[data-admin-shell]');
+    const loginForm = app.querySelector<HTMLFormElement>('[data-login-form]');
+    const passwordInput = app.querySelector<HTMLInputElement>('[data-login-password]');
+    const loginError = app.querySelector<HTMLElement>('[data-login-error]');
+    const loginSubmit = app.querySelector<HTMLButtonElement>('[data-login-submit]');
+    const loginLabel = app.querySelector<HTMLElement>('[data-login-label]');
+    const demoButton = app.querySelector<HTMLButtonElement>('[data-demo-login]');
+    const logoutButton = app.querySelector<HTMLButtonElement>('[data-logout]');
+    const demoBadge = app.querySelector<HTMLElement>('[data-demo-badge]');
+    const loginHeading = app.querySelector<HTMLElement>('[data-login-heading]');
+    const adminHeading = app.querySelector<HTMLElement>('[data-admin-heading]');
+    const searchInput = app.querySelector<HTMLInputElement>('[data-search]');
+    const seedButton = app.querySelector<HTMLButtonElement>('[data-seed]');
+    const exportButton = app.querySelector<HTMLButtonElement>('[data-export]');
+    const seedHint = app.querySelector<HTMLElement>('[data-seed-hint]');
+    const availabilityToggle = app.querySelector<HTMLButtonElement>('[data-availability-toggle]');
+    const availabilityLabel = app.querySelector<HTMLElement>('[data-availability-label]');
+    const availabilityBadge = app.querySelector<HTMLElement>('[data-availability-badge]');
+    const leadsList = app.querySelector<HTMLElement>('[data-leads-list]');
+    const emptyState = app.querySelector<HTMLElement>('[data-empty-state]');
+    const emptyTitle = app.querySelector<HTMLElement>('[data-empty-title]');
+    const emptyText = app.querySelector<HTMLElement>('[data-empty-text]');
+    const leadsCount = app.querySelector<HTMLElement>('[data-leads-count]');
+    const leadsPanel = app.querySelector<HTMLElement>('#leads-panel');
+    const filterButtons = Array.from(app.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const toast = app.querySelector<HTMLElement>('[data-admin-toast]');
+    const toastText = app.querySelector<HTMLElement>('[data-admin-toast-text]');
+    const toastClose = app.querySelector<HTMLButtonElement>('[data-admin-toast-close]');
+    const kpiNodes = new Map<string, HTMLElement>();
+    app.querySelectorAll<HTMLElement>('[data-kpi]').forEach((node) => {
+      if (node.dataset.kpi) kpiNodes.set(node.dataset.kpi, node);
+    });
+
+    let lang: Lang = 'uk';
+    let leads: Lead[] = readLeads();
+    let activeFilter: Filter = 'all';
+    let query = '';
+    let authenticated = false;
+    let toastTimer: number | undefined;
+    let lockTicker: number | undefined;
+
+    try {
+      if (localStorage.getItem(LANG_KEY) === 'en') lang = 'en';
+    } catch {}
+
+    const copyFor = (value: Lang): AdminCopy => payload.copy[value] ?? payload.copy.uk;
+
+    const getCopy = (value: Lang, path: string): string => {
+      let node: unknown = copyFor(value);
+      for (const part of path.split('.')) {
+        if (!node || typeof node !== 'object') return '';
+        node = (node as Record<string, unknown>)[part];
+      }
+      return typeof node === 'string' ? node : '';
+    };
+
+    const fill = (template: string, values: Record<string, string | number>): string =>
+      template.replace(/\{(\w+)\}/g, (match, key: string) =>
+        key in values ? String(values[key]) : match,
+      );
+
+    const statusLabel = (value: Lang, status: LeadStatus): string =>
+      getCopy(value, statusPath[status]);
+
+    const serviceLabel = (value: Lang, service: string): string =>
+      payload.services[value]?.[service] ?? getCopy(value, 'serviceOther');
+
+    const formatDate = (value: Lang, iso: string): string => {
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return '';
+      return new Intl.DateTimeFormat(localeFor(value), {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(date);
+    };
+
+    const sortedLeads = (): Lead[] =>
+      [...leads].sort((left, right) => right.createdAt.localeCompare(left.createdAt));
+
+    const countsFor = (): Record<'total' | 'new' | 'progress' | 'done', number> => ({
+      total: leads.length,
+      new: leads.filter((lead) => lead.status === 'new').length,
+      progress: leads.filter((lead) => lead.status === 'in_progress').length,
+      done: leads.filter((lead) => lead.status === 'done').length,
+    });
+
+    const countForFilter = (filter: Filter): number =>
+      filter === 'all' ? leads.length : leads.filter((lead) => lead.status === filter).length;
+
+    const readSession = (): 'demo' | 'password' | null => {
+      try {
+        const value = sessionStorage.getItem(SESSION_KEY);
+        return value === 'demo' || value === 'password' ? value : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const readGuard = (): LoginGuard => {
+      try {
+        const raw = sessionStorage.getItem(GUARD_KEY);
+        if (!raw) return { attempts: 0, lockedUntil: 0 };
+        const parsed = JSON.parse(raw) as Partial<LoginGuard>;
+        return {
+          attempts: typeof parsed.attempts === 'number' ? Math.max(0, parsed.attempts) : 0,
+          lockedUntil:
+            typeof parsed.lockedUntil === 'number' && Number.isFinite(parsed.lockedUntil)
+              ? parsed.lockedUntil
+              : 0,
+        };
+      } catch {
+        return { attempts: 0, lockedUntil: 0 };
+      }
+    };
+
+    let guard = readGuard();
+
+    const saveGuard = (): void => {
+      try {
+        sessionStorage.setItem(GUARD_KEY, JSON.stringify(guard));
+      } catch {}
+    };
+
+    const lockRemaining = (): number =>
+      Math.max(0, Math.ceil((guard.lockedUntil - Date.now()) / 1000));
+
+    const setLoginError = (message: string): void => {
+      if (!loginError) return;
+      loginError.textContent = message;
+      loginError.hidden = message.length === 0;
+      if (passwordInput) {
+        if (message.length > 0) passwordInput.setAttribute('aria-invalid', 'true');
+        else passwordInput.removeAttribute('aria-invalid');
+      }
+    };
+
+    const setLoginBusy = (busy: boolean): void => {
+      const locked = lockRemaining() > 0;
+      if (loginSubmit) loginSubmit.disabled = busy || locked;
+      if (passwordInput) passwordInput.disabled = busy || locked;
+      if (loginLabel) {
+        loginLabel.textContent = busy
+          ? getCopy(lang, 'login.checking')
+          : locked
+            ? fill(getCopy(lang, 'login.lockedButton'), { seconds: lockRemaining() })
+            : getCopy(lang, 'login.submit');
+      }
+      loginForm?.setAttribute('aria-busy', String(busy));
+    };
+
+    const syncLock = (): void => {
+      window.clearInterval(lockTicker);
+      const showLocked = (seconds: number): void => {
+        if (passwordInput) passwordInput.disabled = true;
+        if (loginSubmit) loginSubmit.disabled = true;
+        if (loginLabel) {
+          loginLabel.textContent = fill(getCopy(lang, 'login.lockedButton'), { seconds });
+        }
+      };
+
+      const remaining = lockRemaining();
+      if (remaining <= 0) {
+        setLoginError('');
+        setLoginBusy(false);
+        return;
+      }
+
+      setLoginError(fill(getCopy(lang, 'login.errorLocked'), { seconds: remaining }));
+      showLocked(remaining);
+      lockTicker = window.setInterval(() => {
+        const left = lockRemaining();
+        if (left > 0) {
+          showLocked(left);
+          return;
+        }
+
+        window.clearInterval(lockTicker);
+        guard = { attempts: 0, lockedUntil: 0 };
+        saveGuard();
+        setLoginError('');
+        setLoginBusy(false);
+      }, 1000);
+    };
+
+    const syncThemeLabels = (): void => {
+      const isDark = document.documentElement.dataset.theme !== 'light';
+      const label = getCopy(lang, isDark ? 'topbar.themeToLight' : 'topbar.themeToDark');
+      app.querySelectorAll<HTMLButtonElement>('[data-admin-theme-toggle]').forEach((button) => {
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      });
+
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (meta) meta.content = isDark ? '#09090B' : '#FFFFFF';
+    };
+
+    const syncAvailability = (): void => {
+      const value = readAvailability();
+      const open = value === 'open';
+      if (availabilityToggle) availabilityToggle.setAttribute('aria-checked', String(open));
+      if (availabilityLabel) {
+        availabilityLabel.textContent = getCopy(lang, open ? 'availability.open' : 'availability.busy');
+      }
+      if (availabilityBadge) {
+        availabilityBadge.textContent = getCopy(
+          lang,
+          open ? 'availability.openShort' : 'availability.busyShort',
+        );
+        availabilityBadge.dataset.state = value;
+      }
+    };
+
+    const syncSeedHint = (): void => {
+      if (!seedButton) return;
+      const canSeed = leads.length === 0;
+      const hint = getCopy(lang, canSeed ? 'actions.seedHint' : 'actions.seedDisabled');
+      seedButton.disabled = !canSeed;
+      seedButton.title = hint;
+      if (seedHint) seedHint.textContent = hint;
+    };
+
+    const renderKpis = (): void => {
+      const counts = countsFor();
+      kpiNodes.forEach((node, key) => {
+        const value = counts[key as keyof typeof counts];
+        node.textContent = String(value ?? 0);
+      });
+    };
+
+    const renderFilters = (): void => {
+      filterButtons.forEach((button) => {
+        const filter = (button.dataset.filter ?? 'all') as Filter;
+        const active = filter === activeFilter;
+        button.setAttribute('aria-selected', String(active));
+        button.tabIndex = active ? 0 : -1;
+        const countNode = button.querySelector<HTMLElement>('[data-filter-count]');
+        if (countNode) countNode.textContent = String(countForFilter(filter));
+      });
+      leadsPanel?.setAttribute('aria-labelledby', `filter-${activeFilter}`);
+    };
+
+    const visibleLeads = (): Lead[] => {
+      const needle = query.toLocaleLowerCase(localeFor(lang));
+      return sortedLeads().filter((lead) => {
+        if (activeFilter !== 'all' && lead.status !== activeFilter) return false;
+        if (!needle) return true;
+
+        const haystack = [
+          lead.name,
+          lead.contact,
+          lead.message,
+          serviceLabel(lang, lead.service),
+          statusLabel(lang, lead.status),
+        ]
+          .join(' ')
+          .toLocaleLowerCase(localeFor(lang));
+
+        return haystack.includes(needle);
+      });
+    };
+
+    const mobileLabel = (path: string): HTMLElement => {
+      const label = document.createElement('span');
+      label.className =
+        'mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-muted md:hidden';
+      label.textContent = getCopy(lang, path);
+      return label;
+    };
+
+    const deleteLead = (id: string): void => {
+      const next = leads.filter((lead) => lead.id !== id);
+      if (!writeLeads(next)) {
+        showToast(getCopy(lang, 'errors.storage'));
+        return;
+      }
+      leads = next;
+      renderAll();
+      showToast(getCopy(lang, 'lead.deleted'));
+    };
+
+    const updateLeadStatus = (id: string, status: LeadStatus): void => {
+      const next = leads.map((lead) => (lead.id === id ? { ...lead, status } : lead));
+      if (!writeLeads(next)) {
+        showToast(getCopy(lang, 'errors.storage'));
+        return;
+      }
+      leads = next;
+      renderAll();
+      showToast(getCopy(lang, 'lead.statusUpdated'));
+    };
+
+    const buildLeadRow = (lead: Lead): HTMLElement => {
+      const row = document.createElement('div');
+      row.setAttribute('role', 'listitem');
+      row.className = `grid gap-3 p-4 md:items-center md:gap-4 ${LEADS_GRID}`;
+
+      const client = document.createElement('div');
+      client.className = 'min-w-0';
+      const nameLine = document.createElement('div');
+      nameLine.className = 'flex flex-wrap items-center gap-1.5';
+      const nameNode = document.createElement('h3');
+      nameNode.className = 'truncate text-sm font-medium text-fg';
+      nameNode.textContent = lead.name;
+      const langBadge = document.createElement('span');
+      langBadge.className =
+        'rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-muted';
+      langBadge.textContent = lead.lang === 'uk' ? 'UA' : 'EN';
+      langBadge.title = `${getCopy(lang, 'lead.language')}: ${langBadge.textContent}`;
+      nameLine.append(nameNode, langBadge);
+      const timeNode = document.createElement('time');
+      timeNode.className = 'mt-0.5 block font-mono text-[10px] text-muted';
+      timeNode.dateTime = lead.createdAt;
+      timeNode.textContent = formatDate(lang, lead.createdAt);
+      client.append(mobileLabel('table.client'), nameLine, timeNode);
+
+      const contact = document.createElement('div');
+      contact.className = 'min-w-0';
+      contact.append(mobileLabel('table.contact'));
+      const contactText = document.createElement('p');
+      contactText.className = 'break-all text-xs text-muted';
+      contactText.textContent = lead.contact;
+      contact.append(contactText);
+
+      const service = document.createElement('div');
+      service.className = 'min-w-0';
+      service.append(mobileLabel('table.service'));
+      const servicePill = document.createElement('span');
+      servicePill.className =
+        'inline-block max-w-full rounded-full border border-border bg-surface-2 px-2 py-0.5 text-[11px] leading-snug text-muted';
+      const serviceText = serviceLabel(lang, lead.service);
+      servicePill.textContent = serviceText;
+      servicePill.title = serviceText;
+      service.append(servicePill);
+
+      const messageCell = document.createElement('div');
+      messageCell.className = 'min-w-0';
+      messageCell.append(mobileLabel('table.message'));
+      const messageText = document.createElement('p');
+      messageText.className =
+        'line-clamp-3 break-words text-xs leading-relaxed text-muted md:line-clamp-2';
+      messageText.textContent = lead.message;
+      messageText.title = lead.message;
+      messageCell.append(messageText);
+
+      const statusCell = document.createElement('div');
+      statusCell.className = 'min-w-0';
+      statusCell.append(mobileLabel('table.status'));
+      const select = document.createElement('select');
+      select.className = 'field-input py-1.5 text-xs';
+      select.setAttribute('aria-label', `${getCopy(lang, 'lead.statusLabel')}: ${lead.name}`);
+      select.classList.add(
+        ...(lead.status === 'new'
+          ? ['border-accent/45', 'text-accent-strong']
+          : lead.status === 'in_progress'
+            ? ['border-border-strong', 'text-fg']
+            : ['text-muted']),
+      );
+
+      for (const status of LEAD_STATUSES) {
+        const option = document.createElement('option');
+        option.value = status;
+        option.textContent = statusLabel(lang, status);
+        option.selected = status === lead.status;
+        select.append(option);
+      }
+
+      select.addEventListener('change', () => {
+        const value = select.value;
+        if (value === 'new' || value === 'in_progress' || value === 'done') {
+          updateLeadStatus(lead.id, value);
+        }
+      });
+      statusCell.append(select);
+
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-2 md:justify-end';
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = deleteButtonClass;
+      deleteButton.textContent = getCopy(lang, 'lead.delete');
+      deleteButton.setAttribute(
+        'aria-label',
+        fill(getCopy(lang, 'lead.deleteLabel'), { name: lead.name }),
+      );
+
+      const resetDelete = (): void => {
+        deleteButton.dataset.confirm = 'false';
+        deleteButton.className = deleteButtonClass;
+        deleteButton.textContent = getCopy(lang, 'lead.delete');
+        deleteButton.setAttribute(
+          'aria-label',
+          fill(getCopy(lang, 'lead.deleteLabel'), { name: lead.name }),
+        );
+      };
+
+      deleteButton.addEventListener('click', () => {
+        if (deleteButton.dataset.confirm === 'true') {
+          deleteLead(lead.id);
+          return;
+        }
+
+        deleteButton.dataset.confirm = 'true';
+        deleteButton.className = confirmButtonClass;
+        deleteButton.textContent = getCopy(lang, 'lead.deleteConfirm');
+        deleteButton.setAttribute(
+          'aria-label',
+          fill(getCopy(lang, 'lead.deleteLabel'), { name: lead.name }),
+        );
+        window.setTimeout(() => {
+          if (deleteButton.isConnected) resetDelete();
+        }, 3500);
+      });
+      actions.append(deleteButton);
+
+      row.append(client, contact, service, messageCell, statusCell, actions);
+      return row;
+    };
+
+    const renderList = (): void => {
+      if (!leadsList) return;
+      const visible = visibleLeads();
+      leadsList.replaceChildren(...visible.map((lead) => buildLeadRow(lead)));
+
+      if (emptyState) emptyState.hidden = visible.length > 0;
+      if (visible.length === 0 && emptyTitle && emptyText) {
+        const noLeads = leads.length === 0;
+        emptyTitle.textContent = getCopy(lang, noLeads ? 'empty.title' : 'empty.searchTitle');
+        emptyText.textContent = getCopy(lang, noLeads ? 'empty.text' : 'empty.searchText');
+      }
+
+      if (leadsCount) {
+        leadsCount.textContent = fill(getCopy(lang, 'leads.count'), { count: visible.length });
+      }
+    };
+
+    const renderAll = (): void => {
+      renderKpis();
+      renderFilters();
+      renderList();
+      syncSeedHint();
+      syncAvailability();
+    };
+
+    function showToast(message: string): void {
+      if (!toast || !toastText) return;
+      window.clearTimeout(toastTimer);
+      toastText.textContent = message;
+      toast.hidden = false;
+      requestAnimationFrame(() => toast.classList.add('is-visible'));
+      toastTimer = window.setTimeout(hideToast, 3600);
+    }
+
+    function hideToast(): void {
+      if (!toast) return;
+      window.clearTimeout(toastTimer);
+      toast.classList.remove('is-visible');
+      toastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 260);
+    }
+
+    const applyI18n = (): void => {
+      document.documentElement.lang = lang;
+      document.title = getCopy(lang, 'meta.title');
+
+      app.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
+        const value = getCopy(lang, node.dataset.i18n ?? '');
+        if (value) node.textContent = value;
+      });
+
+      app.querySelectorAll<HTMLInputElement>('[data-i18n-placeholder]').forEach((node) => {
+        const value = getCopy(lang, node.dataset.i18nPlaceholder ?? '');
+        if (value) node.placeholder = value;
+      });
+
+      app.querySelectorAll<HTMLElement>('[data-i18n-aria-label]').forEach((node) => {
+        const value = getCopy(lang, node.dataset.i18nAriaLabel ?? '');
+        if (value) node.setAttribute('aria-label', value);
+      });
+
+      if (lockRemaining() > 0) {
+        setLoginError(fill(getCopy(lang, 'login.errorLocked'), { seconds: lockRemaining() }));
+        if (loginLabel) {
+          loginLabel.textContent = fill(getCopy(lang, 'login.lockedButton'), {
+            seconds: lockRemaining(),
+          });
+        }
+      }
+
+      app.querySelectorAll<HTMLButtonElement>('[data-admin-lang]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.adminLang === lang));
+      });
+
+      const homePath = lang === 'uk' ? '/' : '/en';
+      app.querySelectorAll<HTMLAnchorElement>('[data-admin-home-link]').forEach((link) => {
+        link.href = homePath;
+      });
+
+      const siteLink = app.querySelector<HTMLAnchorElement>('[data-admin-site-link]');
+      if (siteLink) siteLink.href = homePath;
+
+      syncThemeLabels();
+      syncAvailability();
+      syncSeedHint();
+      if (authenticated) renderAll();
+    };
+
+    const updateFilter = (filter: Filter): void => {
+      activeFilter = filter;
+      renderFilters();
+      renderList();
+    };
+
+    const openSession = (mode: 'demo' | 'password'): void => {
+      authenticated = true;
+      try {
+        sessionStorage.setItem(SESSION_KEY, mode);
+      } catch {}
+      if (loginView) loginView.hidden = true;
+      if (shell) shell.hidden = false;
+      if (demoBadge) demoBadge.hidden = mode !== 'demo';
+      leads = readLeads();
+      applyI18n();
+      adminHeading?.focus();
+    };
+
+    app.querySelectorAll<HTMLButtonElement>('[data-admin-theme-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = next;
+        root.style.colorScheme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+        syncThemeLabels();
+      });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== 'theme') return;
+      const theme = event.newValue === 'light' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      syncThemeLabels();
+    });
+
+    app.querySelectorAll<HTMLButtonElement>('[data-admin-lang]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = button.dataset.adminLang === 'en' ? 'en' : 'uk';
+        if (next === lang) return;
+        lang = next;
+        try {
+          localStorage.setItem(LANG_KEY, next);
+        } catch {}
+        applyI18n();
+      });
+    });
+
+    loginForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (lockRemaining() > 0) return;
+
+      const password = passwordInput?.value ?? '';
+      if (!password.trim()) {
+        setLoginError(getCopy(lang, 'login.errorEmpty'));
+        passwordInput?.focus();
+        return;
+      }
+
+      setLoginBusy(true);
+
+      try {
+        const hash = await sha256Hex(password);
+        if (hashesMatch(hash, ADMIN_PASSWORD_SHA256)) {
+          guard = { attempts: 0, lockedUntil: 0 };
+          saveGuard();
+          setLoginError('');
+          if (passwordInput) passwordInput.value = '';
+          openSession('password');
+        } else {
+          guard.attempts += 1;
+          if (guard.attempts >= ADMIN_MAX_ATTEMPTS) {
+            guard = { attempts: 0, lockedUntil: Date.now() + ADMIN_LOCK_MS };
+            saveGuard();
+            syncLock();
+          } else {
+            saveGuard();
+            setLoginError(
+              fill(getCopy(lang, 'login.errorInvalidAttempts'), {
+                count: ADMIN_MAX_ATTEMPTS - guard.attempts,
+              }),
+            );
+            passwordInput?.select();
+          }
+        }
+      } catch {
+        setLoginError(getCopy(lang, 'login.errorCrypto'));
+      } finally {
+        setLoginBusy(false);
+      }
+    });
+
+    demoButton?.addEventListener('click', () => {
+      setLoginError('');
+      openSession('demo');
+    });
+
+    logoutButton?.addEventListener('click', () => {
+      authenticated = false;
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch {}
+      if (shell) shell.hidden = true;
+      if (loginView) loginView.hidden = false;
+      if (demoBadge) demoBadge.hidden = true;
+      setLoginError('');
+      setLoginBusy(false);
+      syncLock();
+      passwordInput?.focus();
+    });
+
+    filterButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        updateFilter((button.dataset.filter ?? 'all') as Filter);
+      });
+
+      button.addEventListener('keydown', (event) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % filterButtons.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + filterButtons.length) % filterButtons.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = filterButtons.length - 1;
+
+        const nextButton = filterButtons[nextIndex];
+        nextButton.focus();
+        updateFilter((nextButton.dataset.filter ?? 'all') as Filter);
+      });
+    });
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value.trim();
+      renderList();
+    });
+
+    seedButton?.addEventListener('click', () => {
+      if (leads.length > 0) return;
+      const next = buildDemoLeads(DEMO_LEADS);
+      if (!writeLeads(next)) {
+        showToast(getCopy(lang, 'errors.storage'));
+        return;
+      }
+      leads = next;
+      renderAll();
+      showToast(getCopy(lang, 'actions.seedDone'));
+    });
+
+    exportButton?.addEventListener('click', () => {
+      if (leads.length === 0) {
+        showToast(getCopy(lang, 'actions.exportEmpty'));
+        return;
+      }
+
+      const csv = leadsToCsv(
+        sortedLeads(),
+        (lead) => serviceLabel(lang, lead.service),
+        (status) => statusLabel(lang, status),
+      );
+      const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `lazystudio-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      showToast(getCopy(lang, 'actions.exportDone'));
+    });
+
+    availabilityToggle?.addEventListener('click', () => {
+      const next: Availability = readAvailability() === 'open' ? 'next_month' : 'open';
+      if (!writeAvailability(next)) {
+        showToast(getCopy(lang, 'errors.storage'));
+        return;
+      }
+      syncAvailability();
+      showToast(getCopy(lang, 'availability.saved'));
+    });
+
+    toastClose?.addEventListener('click', hideToast);
+
+    window.addEventListener('storage', (event) => {
+      if (!authenticated) return;
+
+      if (event.key === LEADS_STORAGE_KEY) {
+        leads = readLeads();
+        renderAll();
+      }
+
+      if (event.key === AVAILABILITY_STORAGE_KEY) syncAvailability();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || !authenticated) return;
+      leads = readLeads();
+      renderAll();
+    });
+
+    applyI18n();
+    if (loginError) loginError.hidden = true;
+    syncLock();
+
+    const session = readSession();
+    if (session) {
+      openSession(session);
+    } else {
+      loginHeading?.focus();
+    }
+  }
+</script>

@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import { ui } from '../i18n';
+
+const t = ui.uk.admin.topbar;
+---
+
+<div class="flex items-center gap-2">
+  <div
+    class="flex items-center rounded-lg border border-border bg-surface p-0.5"
+    role="group"
+    aria-label={t.language}
+    data-i18n-aria-label="topbar.language"
+  >
+    <button
+      type="button"
+      data-admin-lang="uk"
+      aria-pressed="true"
+      lang="uk"
+      class="admin-lang-btn"
+    >
+      UA
+    </button>
+    <button
+      type="button"
+      data-admin-lang="en"
+      aria-pressed="false"
+      lang="en"
+      class="admin-lang-btn"
+    >
+      EN
+    </button>
+  </div>
+
+  <button
+    type="button"
+    data-admin-theme-toggle
+    aria-label={t.themeToLight}
+    title={t.themeToLight}
+    class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-fg"
+  >
+    <Icon name="sun" class="theme-icon-sun" size={17} />
+    <Icon name="moon" class="theme-icon-moon" size={17} />
+  </button>
+</div>
+
+<style>
+  .admin-lang-btn {
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .admin-lang-btn:hover {
+    color: var(--fg);
+  }
+
+  .admin-lang-btn[aria-pressed='true'] {
+    background-color: var(--surface-2);
+    color: var(--fg);
+  }
+</style>

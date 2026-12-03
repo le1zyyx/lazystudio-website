@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="LazyStudio">
+  <style>
+    .bg { fill: #09090b; }
+    .mark { fill: #10b981; }
+    .line { stroke: #f4f4f5; }
+    .line-muted { stroke: #a1a1aa; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #ffffff; }
+      .mark { fill: #059669; }
+      .line { stroke: #09090b; }
+      .line-muted { stroke: #334155; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" class="bg" />
+  <path d="M16 7 26 12.5 16 18 6 12.5 16 7Z" class="mark" />
+  <path
+    d="m6 18 10 5.5L26 18"
+    fill="none"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="line"
+  />
+  <path
+    d="m6 23.5 10 5.5 10-5.5"
+    fill="none"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="line-muted"
+  />
+</svg>

@@ -1,0 +1,28 @@
+---
+import AdminDashboard from '../components/AdminDashboard.astro';
+import '../styles/global.css';
+import { ui } from '../i18n';
+
+const meta = ui.uk.admin.meta;
+---
+
+<!doctype html>
+<html lang="uk" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/scripts/theme-init.js"></script>
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090B" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body class="min-h-dvh bg-bg text-fg">
+    <AdminDashboard />
+  </body>
+</html>

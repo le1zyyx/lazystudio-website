@@ -46,6 +46,7 @@ const t = ui[lang];
     toggle.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       root.dataset.theme = next;
+      root.style.colorScheme = next;
 
       try {
         localStorage.setItem('theme', next);
@@ -56,7 +57,9 @@ const t = ui[lang];
 
     window.addEventListener('storage', (event) => {
       if (event.key !== 'theme') return;
-      root.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+      const theme = event.newValue === 'light' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
       sync();
     });
   }

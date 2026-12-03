@@ -1,8 +1,11 @@
-(() => {
+( () => {
   try {
     const saved = localStorage.getItem('theme');
-    document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    const theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
   } catch {
     document.documentElement.dataset.theme = 'dark';
+    document.documentElement.style.colorScheme = 'dark';
   }
 })();

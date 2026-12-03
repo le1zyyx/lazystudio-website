@@ -317,6 +317,10 @@
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
+  .field-input:focus-visible {
+    outline: none;
+  }
+
   .field-input[aria-invalid="true"] {
     border-color: var(--danger-border);
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--danger-border) 16%, transparent);

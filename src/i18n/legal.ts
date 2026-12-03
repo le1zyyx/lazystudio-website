@@ -106,7 +106,8 @@ const ukPrivacy: LegalDoc = {
       id: 'cookies',
       heading: '7. Cookies та локальне сховище',
       paragraphs: [
-        'Сайт не використовує рекламні або трекінгові cookies. Єдина технологія зберігання на вашому пристрої - localStorage: ми запам’ятовуємо вибір теми оформлення під ключем theme. Це значення не містить ідентифікаторів і не передається третім сторонам.',
+        'Сайт не використовує рекламні або трекінгові cookies. Для роботи інтерфейсу ми використовуємо localStorage у вашому браузері: вибір теми оформлення (ключ theme), вибір мови адмін-панелі (lazystudio_admin_lang_v1), статус доступності студії (lazystudio_availability_v1) та сесію демонстраційної адмін-панелі (lazystudio_admin_session_v1).',
+        'Якщо ви надсилаєте контактну форму, введені вами ім’я, контакт, обрана послуга та текст повідомлення зберігаються у вашому браузері під ключем lazystudio_leads_v1, щоб демонстраційна адмін-панель могла показати заявку. Ці дані не залишають ваш пристрій і не передаються нам через сайт, доки не підключено серверну доставку. Ви можете видалити їх у налаштуваннях браузера або через адмін-панель.',
         'Аналітичні інструменти наразі не підключені. Якщо ми додамо їх у майбутньому, то спершу оновимо цю Політику та, за потреби, запровадимо згоду.',
       ],
     },
@@ -370,7 +371,8 @@ const enPrivacy: LegalDoc = {
       id: 'cookies',
       heading: '7. Cookies and local storage',
       paragraphs: [
-        'The site does not use advertising or tracking cookies. The only storage technology on your device is localStorage: we remember your theme preference under the key theme. This value contains no identifiers and is not shared with third parties.',
+        'The site does not use advertising or tracking cookies. To operate the interface we use localStorage in your browser: your theme preference (key theme), the admin panel language (lazystudio_admin_lang_v1), the studio availability status (lazystudio_availability_v1) and the demo admin session (lazystudio_admin_session_v1).',
+        'If you submit the contact form, the name, contact details, selected service and message you enter are stored in your browser under the key lazystudio_leads_v1 so that the demo admin panel can display the request. This data does not leave your device and is not transmitted to us through the site until server-side delivery is connected. You can delete it in your browser settings or through the admin panel.',
         'Analytics tools are not currently connected. If we add them in the future, we will update this Policy first and introduce consent where required.',
       ],
     },

@@ -59,13 +59,23 @@ const privacyPath = getLocalizedPath('/privacy', lang);
     <div class="rounded-2xl border border-border bg-surface p-5 shadow-xl shadow-black/10 sm:p-7">
       <form
         data-lead-form
+        data-lang={lang}
+        method="post"
         novalidate
         data-submit-label={t.submit}
         data-submitting={t.submitting}
         data-success-title={t.successTitle}
         data-success-text={t.successText}
         data-error-summary={t.errorSummary}
+        data-storage-error={t.storageError}
       >
+        <noscript>
+          <p
+            class="mb-5 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs leading-relaxed text-muted"
+          >
+            {t.noscript}
+          </p>
+        </noscript>
         <div
           data-form-error
           role="alert"
@@ -229,6 +239,7 @@ const privacyPath = getLocalizedPath('/privacy', lang);
     sanitizeMultiline,
     sanitizeText,
   } from '../lib/validation';
+  import { appendLead } from '../lib/leads';
 
   type FieldName = 'name' | 'contact' | 'service' | 'message';
   type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -400,6 +411,24 @@ const privacyPath = getLocalizedPath('/privacy', lang);
       }
 
       setSubmitting(true);
+
+      const stored = appendLead({
+        name: getField('name')?.value ?? '',
+        contact: getField('contact')?.value ?? '',
+        service: getField('service')?.value || 'other',
+        message: getField('message')?.value ?? '',
+        lang: form.dataset.lang === 'en' ? 'en' : 'uk',
+      });
+
+      if (!stored) {
+        setSubmitting(false);
+        if (summary) {
+          summary.textContent = form.dataset.storageError ?? '';
+          summary.hidden = false;
+          summary.focus();
+        }
+        return;
+      }
 
       // TODO: send to the Telegram + email webhook.
       window.setTimeout(finish, 900);
